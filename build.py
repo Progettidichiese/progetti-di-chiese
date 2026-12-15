@@ -218,6 +218,12 @@ def pagina_iscrizione(sito):
 """ + piede(sito)
 
 
+def data_apertura(date):
+    """Data come nella locandina: giorni in Sets Grotesk Medium, mese e anno in Thin, su due righe."""
+    giorni, _, resto = date.partition(" ")
+    return f'<span class="data-giorni">{e(giorni)}</span> <span class="data-mese">{e(resto)}</span>'
+
+
 def programma_html(prog):
     if not prog:
         return '<p class="in-arrivo">[Il programma delle due giornate sarà pubblicato qui.]</p>'
@@ -249,7 +255,7 @@ def home(sito):
 <div class="barra-v" aria-hidden="true"></div>
 <div class="apertura-corpo">
 <p class="occhiello">{'<span class="sep" aria-hidden="true"> · </span>'.join(f'<span>{e(t)}</span>' for t in sito['tipo'])}</p>
-<p class="data-grande"><span class="evidenzia">{e(sito['date'])}</span></p>
+<p class="data-grande">{data_apertura(sito['date'])}</p>
 <p class="luogo"><strong>{e(sito['sede'])}</strong></p>
 <h1>Progetti<br>di chiese</h1>
 <div class="barra-o" aria-hidden="true"></div>

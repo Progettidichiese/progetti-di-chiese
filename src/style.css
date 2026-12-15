@@ -66,9 +66,12 @@ a:hover { color: var(--viola-scuro); }
   padding: clamp(40px, 9vh, 110px) clamp(20px, 5vw, 80px) clamp(48px, 9vh, 100px) var(--rientro); }
 .apertura p { margin: 0; }
 .occhiello { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.data-grande { margin-top: 18px !important; font-family: var(--serif); font-weight: 900; font-size: clamp(30px, 3.4vw, 50px); letter-spacing: -0.005em; line-height: 1.1; }
+/* Data come nella locandina (InDesign): "18–19" Sets Grotesk L Medium 35 pt, "marzo 2027" Thin 27 pt, crenatura −10, interlinea 29 pt */
+.data-grande { margin-top: 18px !important; font-family: var(--geo); font-size: clamp(38px, 4.2vw, 62px); line-height: 0.95; }
+.data-giorni { display: block; font-weight: 500; }
+.data-mese { display: block; font-weight: 100; font-size: 0.77em; letter-spacing: -0.01em; }
 .luogo { margin-top: 8px !important; font-size: clamp(16px, 1.4vw, 19px); }
-.luogo strong { font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+.luogo strong { font-weight: 500; letter-spacing: -0.004em; }   /* come in locandina: Sets Grotesk L Medium */
 .apertura h1 { margin: clamp(28px, 6vh, 64px) 0 0; font-family: var(--titolo); font-weight: 700;
   font-size: clamp(60px, 12vw, 196px); line-height: 1.08; letter-spacing: 0; }
 .barra-o { height: var(--barra); background: var(--lime); margin-top: clamp(18px, 3.5vh, 36px);

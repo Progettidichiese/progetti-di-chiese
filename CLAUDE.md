@@ -60,7 +60,11 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 - Colori: carta #FCFBF8, inchiostro #111111, viola #7B2560, lime #B2CC2A, malva #D3B6C9 (sottolineature).
 - Segno: croce formata da barra verticale viola e barra orizzontale lime. Nella home la croce si scompone scorrendo (viola verso l alto, lime verso sinistra) e si ricompone tornando su; disattivata con prefers-reduced-motion.
   Fatta in CSS (`animation-timeline: scroll(root)`, range 0–70svh) dove supportato; lo script nella home fa da riserva (altezza misurata una volta).
-- Apertura: sotto la data solo "Politecnico di Milano" in grassetto (l aula compare in Come arrivare).
+- Apertura: data come nella nuova locandina (InDesign "20261214_PDC_LOCANDINA_CARTIGLIO_CG", verificata il 15/12/2026):
+  "18–19" Sets Grotesk L Medium (500) sopra, "marzo 2027" Thin (100) più piccolo (27/35), niente fascia malva.
+  Sotto solo "Politecnico di Milano" in Medium, maiuscole/minuscole normali (l aula compare in Come arrivare).
+  ATTENZIONE: il kit Adobe ha Sets Grotesk solo 100/400/700; finché non si aggiunge il Medium il browser mostra il Regular.
+  Altri stili della locandina: nomi relatori Regular, titoli del programma Medium maiuscolo, studi Thin, "18 marzo" Bold.
 - Al passaggio del mouse foto e testi delle schede, link e pulsanti si ingrandiscono leggermente (solo dispositivi con mouse, mai con riduci movimento).
 - Comparsa morbida allo scorrimento (dissolvenza + leggero sollevamento, a cascata) per schede degli organizzatori, elenchi, giornate del programma e titoli di sezione; classe "anima" aggiunta in <head> per evitare lampeggi.
 - style.css è richiamato con ?v=<hash> perché GitHub Pages fa tenere ai browser copie vecchie per circa 10 minuti (non in ANTEPRIMA).
