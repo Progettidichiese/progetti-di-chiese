@@ -387,9 +387,7 @@ a:hover { color: var(--viola-scuro); }
 .contatti { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px clamp(32px, 5vw, 72px); }
 .contatti li { display: flex; flex-direction: column; gap: 12px; border-top: 10px solid var(--lime); padding-top: 18px; }
 .contatti .etichetta { color: var(--viola); }
-.contatti a.contatto { display: inline-flex; align-items: center; gap: 16px; color: var(--inchiostro); text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 2.4vw, 34px); line-height: 1.15; }
+.contatti a.contatto { display: inline-flex; align-items: center; gap: 16px; color: var(--inchiostro); text-decoration: none; font-family: var(--geo); font-weight: 400; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.15; }
 .contatti a.contatto .icona { width: 34px; height: 34px; color: var(--viola); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
-.contatti a.contatto > span { background-image: linear-gradient(var(--malva), var(--malva)); background-size: 0 .34em; background-repeat: no-repeat; background-position: 0 92%; transition: background-size .35s ease; }
-.contatti a.contatto:hover > span, .contatti a.contatto:focus-visible > span { background-size: 100% .34em; }
 .contatti a.contatto:hover .icona, .contatti a.contatto:focus-visible .icona { transform: rotate(-8deg) scale(1.12); }
-@media (prefers-reduced-motion: reduce) { .contatti a.contatto .icona, .contatti a.contatto > span { transition: none; } .contatti a.contatto:hover .icona { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .contatti a.contatto .icona { transition: none; } .contatti a.contatto:hover .icona { transform: none; } }
