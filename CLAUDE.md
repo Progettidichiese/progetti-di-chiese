@@ -18,6 +18,9 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   per Dall’Asta, Introini, Martin c'è il tema dell'intervento; Felipe Assadi Arquitectos verificato).
   Animazione: su computer il nome si ingrandisce al passaggio del mouse; su telefono (≤700 px) effetto "ruota" tipo sveglia iPhone
   (nome al centro dello schermo più grande, gli altri ruotati e sfumati); disattivati con riduci movimento.
+  Sul telefono una fascia malva (`.fascia-ruota`, position: sticky al centro dello schermo, alta come una riga = 56 px) resta ferma
+  dietro i nomi che le scorrono sopra; all'inizio e alla fine dell'elenco accompagna il primo/ultimo nome. Prospettiva per singolo nome
+  (perspective() nel transform), non sul contenitore, per non sfalsare i nomi rispetto alla fascia.
   La ruota è in CSS con `animation-timeline: view()` (fluida, fuori dal thread principale; Chrome/Android, Safari 26+);
   lo script in fondo alla home fa da riserva solo se il browser non la supporta (posizioni misurate una volta, niente letture di layout allo scorrimento).
 - Testi fissi del convegno (titolo, date, organizzatori con bio, luogo e indicazioni, contatti, Instagram): `data/sito.json`.

@@ -171,23 +171,29 @@ a:hover { color: var(--viola-scuro); }
 }
 /* Telefono: effetto "ruota" (come il selettore della sveglia dell'iPhone) gestito dallo script in fondo alla home */
 @media (max-width: 700px) {
-  .nomi.con-affiliazione { perspective: 700px; }
-  .nomi.con-affiliazione.ruota li { align-items: center; text-align: center; border-bottom: 0; padding: 12px 0; will-change: transform, opacity; transform-origin: center center; backface-visibility: hidden; contain: layout paint; }
+  .nomi.con-affiliazione.ruota li { align-items: center; text-align: center; border-bottom: 0; padding: 0; min-height: 56px; justify-content: center; will-change: transform, opacity; transform-origin: center center; backface-visibility: hidden; contain: layout paint; }
   .nomi.con-affiliazione.ruota .nome { transform-origin: center center; }
+}
+/* Fascia malva della "ruota" su telefono: resta al centro dello schermo mentre i nomi le scorrono sopra */
+.fascia-ruota { display: none; }
+@media (max-width: 700px) {
+  .ruota-contenitore { position: relative; }
+  .fascia-ruota { display: block; position: sticky; top: calc(50vh - 28px); top: calc(50svh - 28px); height: 56px;
+    margin-left: -20px; margin-right: -20px; background: var(--malva); z-index: 0; pointer-events: none; }
+  .ruota-contenitore .nomi { position: relative; z-index: 1; margin-top: -56px; }
 }
 /* Dove il browser lo supporta (Chrome/Android, Safari 26+) la ruota è fatta solo in CSS, legata allo scorrimento
    e calcolata fuori dal thread principale: più fluida. Altrimenti subentra lo script nella home. */
 @supports (animation-timeline: view()) {
   @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-    .nomi.con-affiliazione { perspective: 700px; }
-    .nomi.con-affiliazione li { align-items: center; text-align: center; border-bottom: 0; padding: 12px 0; transform-origin: center center;
+      .nomi.con-affiliazione li { align-items: center; text-align: center; border-bottom: 0; padding: 0; min-height: 56px; justify-content: center; transform-origin: center center;
       animation: ruota-relatori linear both; animation-timeline: view(); }
     @keyframes ruota-relatori {
-      0%   { transform: rotateX(-40deg) scale(0.9); opacity: 0.4; }
-      35%  { transform: rotateX(-12deg) scale(0.97); opacity: 0.85; }
-      50%  { transform: rotateX(0deg) scale(1.16); opacity: 1; }
-      65%  { transform: rotateX(12deg) scale(0.97); opacity: 0.85; }
-      100% { transform: rotateX(40deg) scale(0.9); opacity: 0.4; }
+      0%   { transform: perspective(700px) rotateX(-40deg) scale(0.9); opacity: 0.4; }
+      35%  { transform: perspective(700px) rotateX(-12deg) scale(0.97); opacity: 0.85; }
+      50%  { transform: perspective(700px) rotateX(0deg) scale(1.16); opacity: 1; }
+      65%  { transform: perspective(700px) rotateX(12deg) scale(0.97); opacity: 0.85; }
+      100% { transform: perspective(700px) rotateX(40deg) scale(0.9); opacity: 0.4; }
     }
   }
 }

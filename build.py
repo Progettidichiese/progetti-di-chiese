@@ -137,7 +137,8 @@ def elenco_relatori(relatori, con_affiliazione=True):
         f'<li><span class="nome">{e(r.get("nome"))}</span>'
         + (f'<span class="affiliazione">{e(r["affiliazione"])}</span>' if con_affiliazione and r.get("affiliazione") else "")
         + "</li>" for r in relatori)
-    return f'<ul class="nomi con-affiliazione">{voci}</ul>'
+    # su telefono una fascia malva resta ferma al centro dello schermo e i nomi le scorrono sopra (vedi style.css)
+    return f'<div class="ruota-contenitore"><div class="fascia-ruota" aria-hidden="true"></div><ul class="nomi con-affiliazione">{voci}</ul></div>'
 
 
 def elenco_nomi(titolo, nomi):
@@ -329,7 +330,7 @@ def home(sito):
       d = Math.max(-1, Math.min(1, d));
       var a = Math.abs(d), vicino = Math.max(0, 1 - a / 0.3);
       var scala = 0.9 + 0.1 * (1 - a) + 0.16 * vicino * vicino;
-      voci[k].style.transform = "rotateX(" + (-d * 40).toFixed(1) + "deg) scale(" + scala.toFixed(3) + ")";
+      voci[k].style.transform = "perspective(700px) rotateX(" + (-d * 40).toFixed(1) + "deg) scale(" + scala.toFixed(3) + ")";
       voci[k].style.opacity = (1 - 0.6 * a * a).toFixed(2);
     }}
   }}
