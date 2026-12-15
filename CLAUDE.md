@@ -25,7 +25,8 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   lo script in fondo alla home fa da riserva solo se il browser non la supporta (posizioni misurate una volta, niente letture di layout allo scorrimento).
 - Testi fissi del convegno (titolo, date, organizzatori con bio, luogo e indicazioni, contatti, Instagram): `data/sito.json`.
   Foto degli organizzatori (non riservate): `src/pubblici/organizzatori/<file>` + campo `foto`.
-- Ordine della home: apertura · presentazione (testo + Declaratoria) · Organizzatori (responsabili scientifici con foto, poi Comitato scientifico e Comitato organizzativo come elenchi di soli nomi) · Relatori (nome + affiliazione) · Programma · Come arrivare · piede.
+- Ordine della home: apertura · presentazione (testo + Declaratoria) · Organizzatori (responsabili scientifici con foto, poi Comitato scientifico e Comitato organizzativo come elenchi di soli nomi) · Relatori (nome + affiliazione) · Programma · Come arrivare · Contatti (`#contatti`, voce di menu "Contatti" al posto di "Info") · piede.
+- Piede sottile: a sinistra il titolo, a destra "Politecnico di Milano · 18–19 marzo 2027" (niente contatti né aula).
 - Niente logo del Politecnico nell'intestazione (decisione degli organizzatori).
 - Programma: `data/sito.json` → `programma` (giorni con voci {ora, testo, tipo: voce|sessione|pausa} + nota). Orari scritti all'italiana (14.30, 15.45–18.30).
 - Testi di presentazione e declaratoria giustificati con sillabazione; allineati a sinistra sotto i 600 px.
@@ -84,4 +85,4 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 
 ## Da fare
 - Dominio proprio: file `CNAME` nella radice + DNS presso il registrar + aggiornare `url_sito`.
-- Programma completo (ora solo di massima) (`data/sito.json`). Contatti inseriti il 15/12/2026: progettidichiese@polimi.it, instagram.com/progettidichiese (icona tonda nel menu; nel piede icone a linee busta + macchina fotografica in cerchi lime, disegnate da noi: NON il logo ufficiale Instagram, che va preso dal kit Meta se richiesto).
+- Programma completo (ora solo di massima) (`data/sito.json`). Contatti inseriti il 15/12/2026: progettidichiese@polimi.it, instagram.com/progettidichiese, nella sezione Contatti (busta a linee disegnata da noi + glyph UFFICIALE Instagram dal kit Meta in `src/icone/instagram-glyph-ufficiale.svg`, senza cerchi). Linee guida Meta: il glyph non va ridisegnato né deformato, solo ricolorato in tinta piena. Glyph viola anche nel menu.

@@ -4,6 +4,7 @@ Anteprima su Claude: ANTEPRIMA=1 python3 build.py · copia da aprire sul compute
 """
 import html
 import json
+import re
 import os
 import shutil
 import urllib.parse
@@ -67,7 +68,7 @@ def testa(sito, titolo, base, descrizione="", percorso="", immagine=""):
 <a href="{base}{IDX}#relatori">Relatori</a>
 <a href="{base}{IDX}#programma">Programma</a>
 <a href="{base}{IDX}#come-arrivare">Come arrivare</a>
-<a href="{base}{IDX}#info">Info</a>
+<a href="{base}{IDX}#contatti">Contatti</a>
 <a class="menu-iscrizione" href="{base}iscrizione/{IDX}">Iscrizione</a>
 {f'<a class="ig" href="{e(sito["instagram_url"])}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">{ICONA_IG}</a>' if sito.get('instagram_url') else ''}
 </nav>
@@ -81,7 +82,7 @@ ANIMA_JS = """<script>
 /* Comparsa morbida degli elementi allo scorrimento */
 (function () {
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var el = document.querySelectorAll(".griglia > li, .organizzatori > li, .progetti-griglia > li, .sezione-testa, .nomi, .iscrizioni > li, .giorno");
+  var el = document.querySelectorAll(".griglia > li, .organizzatori > li, .progetti-griglia > li, .sezione-testa, .nomi, .iscrizioni > li, .giorno, .contatti > li");
   if (!el.length) return;
   if (!document.documentElement.classList.contains("anima")) return;
   var io = new IntersectionObserver(function (voci) {
@@ -98,23 +99,26 @@ ANIMA_JS = """<script>
 </script>"""
 
 
-# Icone a linee disegnate per il sito (generiche: busta e macchina fotografica, non i loghi ufficiali)
+# Icone: busta a linee disegnata per il sito; per Instagram il glyph ufficiale dal kit Meta
 ICONA_MAIL = ('<svg class="icona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/>'
               '<path d="M3.6 6.4 12 12.8l8.4-6.4"/></svg>')
-ICONA_IG = ('<svg class="icona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.2 6.5 9.6 4.5h4.8l1.4 2H19.5a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V8a1.5 1.5 0 0 1 1.5-1.5Z"/>'
-            '<circle cx="12" cy="13" r="3.8"/><circle cx="17.6" cy="9.4" r=".6" class="pieno"/></svg>')
+def _glifo_instagram():
+    """Glyph ufficiale di Instagram (kit Meta, src/icone/instagram-glyph-ufficiale.svg), non modificato: solo colore pieno = currentColor."""
+    svg = (ROOT / "src" / "icone" / "instagram-glyph-ufficiale.svg").read_text(encoding="utf-8")
+    vb = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    percorsi = "".join(re.findall(r"<path[^>]*/>", svg))
+    return f'<svg class="icona glifo" viewBox="{vb}" fill="currentColor" aria-hidden="true" focusable="false">{percorsi}</svg>'
+
+
+ICONA_IG = _glifo_instagram()
 
 
 def piede(sito):
-    ig = (f'<a class="contatto" href="{e(sito["instagram_url"])}" target="_blank" rel="noopener"><span class="tondo">{ICONA_IG}</span><span>{e(sito.get("instagram_nome") or "Instagram")}</span></a>'
-          if sito.get("instagram_url") else '<span class="segnaposto-testo">[account Instagram]</span>')
-    mail = (f'<a class="contatto" href="mailto:{e(sito["email"])}"><span class="tondo">{ICONA_MAIL}</span><span>{e(sito["email"])}</span></a>'
-            if sito.get("email") else '<span class="segnaposto-testo">[email di contatto]</span>')
     return f"""</main>
-<footer class="piede" id="info">
+<footer class="piede">
 <div class="wrap">
-<div class="col"><span class="serif">{e(sito['titolo'])}</span><span class="geo">{e(sito['sottotitolo'])}</span></div>
-<div class="col geo"><span>{e(sito['date'])} · {e(sito['sede'])}</span><span>{e(sito['aula'])}</span>{mail}{ig}</div>
+<span class="serif">{e(sito['titolo'])}</span>
+<span class="geo">{e(sito['sede'])} · {e(sito['date'])}</span>
 </div>
 </footer>
 {ANIMA_JS}
@@ -231,6 +235,17 @@ def pagina_iscrizione(sito):
 """ + piede(sito)
 
 
+def contatti_html(sito):
+    voci = []
+    if sito.get("email"):
+        voci.append(f'<li><span class="etichetta">Email</span><a class="contatto" href="mailto:{e(sito["email"])}">{ICONA_MAIL}<span>{e(sito["email"]).replace("@", "<wbr>@")}</span></a></li>')
+    if sito.get("instagram_url"):
+        voci.append(f'<li><span class="etichetta">Instagram</span><a class="contatto" href="{e(sito["instagram_url"])}" target="_blank" rel="noopener">{ICONA_IG}<span>{e(sito.get("instagram_nome") or "Instagram")}</span></a></li>')
+    if not voci:
+        return '<p class="in-arrivo">[I contatti saranno pubblicati qui.]</p>'
+    return f'<ul class="contatti">{"".join(voci)}</ul>'
+
+
 def data_apertura(date):
     """Data come nella locandina: giorni in Sets Grotesk Medium, mese e anno in Thin, su due righe."""
     giorni, _, resto = date.partition(" ")
@@ -319,6 +334,10 @@ def home(sito):
 <a class="mappa-crediti" href="https://www.openstreetmap.org/?mlat={luogo.get('lat')}&amp;mlon={luogo.get('lng')}#map=18/{luogo.get('lat')}/{luogo.get('lng')}">© OpenStreetMap</a>
 </div>
 </div>
+</section>
+<section class="wrap sezione" id="contatti">
+<div class="sezione-testa"><h2>Contatti</h2></div>
+{contatti_html(sito)}
 </section>
 <script>
 /* Relatori su telefono: il nome al centro dello schermo si ingrandisce, gli altri ruotano come una ruota.
