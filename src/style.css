@@ -165,6 +165,16 @@ a:hover { color: var(--viola-scuro); }
 
 .nomi.con-affiliazione li { display: flex; flex-direction: column; gap: 4px; }
 .nomi.con-affiliazione .affiliazione { font-family: var(--geo); font-weight: 400; font-size: 16px; line-height: 1.4; color: var(--grigio); }
+.nomi.con-affiliazione .nome { display: inline-block; transform-origin: left center; transition: transform .45s cubic-bezier(.2, .7, .2, 1), color .2s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nomi.con-affiliazione li:hover .nome { transform: scale(1.1); color: var(--viola); }
+}
+/* Telefono: effetto "ruota" (come il selettore della sveglia dell'iPhone) gestito dallo script in fondo alla home */
+@media (max-width: 700px) {
+  .nomi.con-affiliazione { perspective: 700px; }
+  .nomi.con-affiliazione.ruota li { align-items: center; text-align: center; border-bottom: 0; padding: 12px 0; will-change: transform, opacity; transform-origin: center center; }
+  .nomi.con-affiliazione.ruota .nome { transform-origin: center center; }
+}
 
 /* Come arrivare */
 .arrivo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px clamp(32px, 5vw, 72px); align-items: stretch; }

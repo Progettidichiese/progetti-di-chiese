@@ -140,20 +140,68 @@
   },
   "relatori": [
     {
-      "nome": "[Nome Cognome]",
-      "affiliazione": "[Studio, città]"
+      "nome": "Felipe Assadi",
+      "affiliazione": "Felipe Assadi Arquitectos"
     },
     {
-      "nome": "[Nome Cognome]",
-      "affiliazione": "[Studio, città]"
+      "nome": "Alejandro Beautell",
+      "affiliazione": "Beautell Arquitectos"
     },
     {
-      "nome": "[Nome Cognome]",
-      "affiliazione": "[Studio, città]"
+      "nome": "Louis Bendix Becker",
+      "affiliazione": "Henning Larsen"
     },
     {
-      "nome": "[Nome Cognome]",
-      "affiliazione": "[Studio, città]"
+      "nome": "Andrea Dall’Asta",
+      "affiliazione": "Arte sacra e architettura"
+    },
+    {
+      "nome": "Marco Introini",
+      "affiliazione": "Fotografia e architettura sacra"
+    },
+    {
+      "nome": "Sara Martin",
+      "affiliazione": "Cinema e architettura sacra"
+    },
+    {
+      "nome": "Pedro Matos Gameiro",
+      "affiliazione": "Matos Gameiro arquitectos"
+    },
+    {
+      "nome": "Benedikt Schulz",
+      "affiliazione": "Schulz und Schulz Architekten"
+    },
+    {
+      "nome": "Marek Štěpán",
+      "affiliazione": "Atelier Štěpán"
+    },
+    {
+      "nome": "Benedetta Tagliabue",
+      "affiliazione": "EMBT Architects"
+    },
+    {
+      "nome": "Angelo Torricelli",
+      "affiliazione": "Torricelli Associati"
+    },
+    {
+      "nome": "Elisa Valero Ramos",
+      "affiliazione": "elisavalero"
+    },
+    {
+      "nome": "Maria Pilar Vettori",
+      "affiliazione": "EFA studio di architettura"
+    },
+    {
+      "nome": "Ignacio Vicens y Hualde",
+      "affiliazione": "Vicens + Ramos"
+    },
+    {
+      "nome": "Paolo Zermani",
+      "affiliazione": "Zermani Associati"
+    },
+    {
+      "nome": "Cino Zucchi",
+      "affiliazione": "CZA Cino Zucchi Architetti"
     }
   ]
 }

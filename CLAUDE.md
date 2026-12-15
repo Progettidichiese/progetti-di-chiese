@@ -11,6 +11,11 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 - `build.py` (Python, solo libreria standard) genera il sito statico in `_site/` da `data/sito.json` e `src/`.
 - Relatori: `data/sito.json` → `relatori` [{nome, affiliazione}], resi come elenco come i comitati (niente foto né pagine personali).
   Lista vuota → "L’elenco dei relatori sarà pubblicato prossimamente."
+  Fonte: Word "2027_CONVEGNO_Progetti_di_chiese_programma" (DRAFT 03.12): relatori delle tre sessioni, in ordine alfabetico per cognome;
+  per Dall’Asta, Introini e Martin (contributi interdisciplinari) al posto dello studio c'è il tema dell'intervento.
+  Esclusi saluti istituzionali, moderatori e tavola rotonda. Studio di Felipe Assadi (non indicato nel Word) = Felipe Assadi Arquitectos, verificato.
+  Animazione: su computer il nome si ingrandisce al passaggio del mouse; su telefono (≤700 px) effetto "ruota" tipo sveglia iPhone
+  (nome al centro dello schermo più grande, gli altri ruotati e sfumati), script in fondo alla home; disattivati con riduci movimento.
 - Testi fissi del convegno (titolo, date, organizzatori con bio, luogo e indicazioni, contatti, Instagram): `data/sito.json`.
   Foto degli organizzatori (non riservate): `src/pubblici/organizzatori/<file>` + campo `foto`.
 - Ordine della home: apertura · presentazione (testo + Declaratoria) · Organizzatori (responsabili scientifici con foto, poi Comitato scientifico e Comitato organizzativo come elenchi di soli nomi) · Relatori (nome + affiliazione) · Programma · Come arrivare · piede.

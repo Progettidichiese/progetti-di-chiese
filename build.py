@@ -301,6 +301,37 @@ def home(sito):
 </div>
 </section>
 <script>
+/* Relatori su telefono: il nome al centro dello schermo si ingrandisce, gli altri ruotano come una ruota */
+(function () {{
+  var lista = document.querySelector(".nomi.con-affiliazione");
+  if (!lista) return;
+  var mq = window.matchMedia("(max-width: 700px)"), rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var voci = Array.prototype.slice.call(lista.children), att = false;
+  function aggiorna() {{
+    att = false;
+    if (!mq.matches || rm.matches) {{
+      lista.classList.remove("ruota");
+      voci.forEach(function (v) {{ v.style.transform = ""; v.style.opacity = ""; }});
+      return;
+    }}
+    lista.classList.add("ruota");
+    var meta = window.innerHeight / 2;
+    voci.forEach(function (v) {{
+      var r = v.getBoundingClientRect();
+      var d = Math.max(-1, Math.min(1, (r.top + r.height / 2 - meta) / meta));
+      var a = Math.abs(d), vicino = Math.max(0, 1 - a / 0.35);
+      var scala = 0.88 + 0.12 * (1 - a) + 0.2 * vicino * vicino;
+      v.style.transform = "rotateX(" + (-d * 55).toFixed(1) + "deg) scale(" + scala.toFixed(3) + ")";
+      v.style.opacity = (1 - 0.7 * Math.pow(a, 1.3)).toFixed(3);
+    }});
+  }}
+  function chiedi() {{ if (!att) {{ att = true; requestAnimationFrame(aggiorna); }} }}
+  window.addEventListener("scroll", chiedi, {{ passive: true }});
+  window.addEventListener("resize", chiedi);
+  aggiorna();
+}})();
+</script>
+<script>
 (function () {{
   var ap = document.querySelector(".apertura");
   if (!ap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
