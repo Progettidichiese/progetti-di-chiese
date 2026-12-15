@@ -80,7 +80,7 @@ a:hover { color: var(--viola-scuro); }
 .scorri:hover span { transform: translateY(4px); }
 
 /* Presentazione */
-.presentazione { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 48px clamp(40px, 6vw, 96px); padding-top: 40px; padding-bottom: 112px; align-items: start; }
+.presentazione { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px clamp(40px, 6vw, 96px); padding-top: 40px; padding-bottom: 112px; align-items: start; }
 .presentazione-testo h2 { margin: 0 0 18px; color: var(--viola); }
 .presentazione-testo p { margin: 0; font-family: var(--geo); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; max-width: 68ch; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .presentazione-lato { display: flex; flex-direction: column; gap: 32px; }
@@ -162,6 +162,9 @@ a:hover { color: var(--viola-scuro); }
 .comitato { margin-top: 88px; }
 .nomi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; }
 .nomi li { font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1.25; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+
+.nomi.con-affiliazione li { display: flex; flex-direction: column; gap: 4px; }
+.nomi.con-affiliazione .affiliazione { font-family: var(--geo); font-weight: 400; font-size: 16px; line-height: 1.4; color: var(--grigio); }
 
 /* Come arrivare */
 .arrivo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px clamp(32px, 5vw, 72px); align-items: stretch; }

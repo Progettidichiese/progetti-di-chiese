@@ -141,5 +141,23 @@
       }
     ],
     "nota": "Il programma completo verrà pubblicato prossimamente."
-  }
+  },
+  "relatori": [
+    {
+      "nome": "[Nome Cognome]",
+      "affiliazione": "[Studio, città]"
+    },
+    {
+      "nome": "[Nome Cognome]",
+      "affiliazione": "[Studio, città]"
+    },
+    {
+      "nome": "[Nome Cognome]",
+      "affiliazione": "[Studio, città]"
+    },
+    {
+      "nome": "[Nome Cognome]",
+      "affiliazione": "[Studio, città]"
+    }
+  ]
 }
