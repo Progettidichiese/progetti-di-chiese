@@ -1,7 +1,10 @@
 {
   "_nota": "Versione inglese del sito (pagine in /en/). Contiene SOLO i testi che cambiano rispetto a sito.json: tutto il resto (nomi, link, coordinate, relatori…) viene preso da sito.json. Titolo inglese scelto dagli organizzatori: Designing Churches; sottotitolo: Architectures Experiences Perspectives.",
   "titolo": "Designing Churches",
-  "titolo_righe": ["Designing", "Churches"],
+  "titolo_righe": [
+    "Designing",
+    "Churches"
+  ],
   "sottotitolo": "Architectures Experiences Perspectives",
   "date": "18–19 March 2027",
   "tipo": [
@@ -29,25 +32,76 @@
         "giorno": "Day 1",
         "data": "18 March",
         "voci": [
-          {"ora": "14.15", "testo": "Registration", "tipo": "voce"},
-          {"ora": "14.30", "testo": "Institutional greetings", "tipo": "voce"},
-          {"ora": "15.00", "testo": "Opening", "tipo": "voce"},
-          {"ora": "15.15–18.30", "testo": "Session I", "tipo": "sessione"}
+          {
+            "ora": "14.15",
+            "testo": "Registration",
+            "tipo": "voce"
+          },
+          {
+            "ora": "14.30",
+            "testo": "Institutional greetings",
+            "tipo": "voce"
+          },
+          {
+            "ora": "15.00",
+            "testo": "Opening",
+            "tipo": "voce"
+          },
+          {
+            "ora": "15.15–18.30",
+            "testo": "Session I",
+            "tipo": "sessione"
+          }
         ]
       },
       {
         "giorno": "Day 2",
         "data": "19 March",
         "voci": [
-          {"ora": "10.00", "testo": "Opening", "tipo": "voce"},
-          {"ora": "10.15–13.00", "testo": "Session II", "tipo": "sessione"},
-          {"ora": "13.00–14.30", "testo": "Lunch break", "tipo": "pausa"},
-          {"ora": "14.30–17.00", "testo": "Session III", "tipo": "sessione"},
-          {"ora": "17.00–17.30", "testo": "Break", "tipo": "pausa"},
-          {"ora": "17.30–18.30", "testo": "Round table", "tipo": "sessione"}
+          {
+            "ora": "10.00",
+            "testo": "Opening",
+            "tipo": "voce"
+          },
+          {
+            "ora": "10.15–13.00",
+            "testo": "Session II",
+            "tipo": "sessione"
+          },
+          {
+            "ora": "13.00–14.30",
+            "testo": "Lunch break",
+            "tipo": "pausa"
+          },
+          {
+            "ora": "14.30–17.00",
+            "testo": "Session III",
+            "tipo": "sessione"
+          },
+          {
+            "ora": "17.00–17.30",
+            "testo": "Break",
+            "tipo": "pausa"
+          },
+          {
+            "ora": "17.30–18.30",
+            "testo": "Round table",
+            "tipo": "sessione"
+          }
         ]
       }
     ],
     "nota": "The full programme will be published soon."
-  }
+  },
+  "organizzatori": [
+    {
+      "ruolo": "Politecnico di Milano, ABC Department"
+    },
+    {
+      "ruolo": "Politecnico di Milano, ABC Department"
+    },
+    {
+      "ruolo": "Politecnico di Milano, ABC Department"
+    }
+  ]
 }

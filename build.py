@@ -482,6 +482,9 @@ def unisci(base, sopra):
             if not k.startswith("_"):
                 r[k] = unisci(base.get(k), v)
         return r
+    if isinstance(base, list) and isinstance(sopra, list) and len(base) == len(sopra) \
+            and all(isinstance(x, dict) for x in base + sopra):
+        return [unisci(a, b) for a, b in zip(base, sopra)]   # es. organizzatori: si traduce solo il ruolo
     return sopra
 
 
