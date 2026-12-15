@@ -34,6 +34,7 @@
     "Silvia Battaglia",
     "Umberto Bordoni",
     "Elisa Boeri",
+    "Luca Bressan",
     "Francesca Daprà",
     "Jesús Donaire García de Mora",
     "Emilio Faroldi",
@@ -77,22 +78,22 @@
         "data": "18 marzo",
         "voci": [
           {
-            "ora": "14.30",
+            "ora": "14.15",
             "testo": "Registrazione",
             "tipo": "voce"
           },
           {
-            "ora": "15.00",
+            "ora": "14.30",
             "testo": "Saluti istituzionali",
             "tipo": "voce"
           },
           {
-            "ora": "15.30",
+            "ora": "15.00",
             "testo": "Apertura dei lavori",
             "tipo": "voce"
           },
           {
-            "ora": "15.45–18.30",
+            "ora": "15.15–18.30",
             "testo": "Sessione I",
             "tipo": "sessione"
           }
@@ -128,14 +129,9 @@
             "tipo": "pausa"
           },
           {
-            "ora": "17.30",
+            "ora": "17.30–18.30",
             "testo": "Tavola rotonda",
             "tipo": "sessione"
-          },
-          {
-            "ora": "18.30",
-            "testo": "Chiusura dei lavori",
-            "tipo": "voce"
           }
         ]
       }
