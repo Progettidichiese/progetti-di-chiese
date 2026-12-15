@@ -167,7 +167,7 @@ html { scroll-padding-top: 88px; }
 /* Organizzatori */
 .organizzatori { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 48px 32px; list-style: none; margin: 0; padding: 0; }
 .organizzatore .ritratto { aspect-ratio: 1 / 1; }
-.organizzatore .ritratto img { filter: none; }
+.organizzatore .ritratto img { filter: grayscale(1); }   /* foto degli organizzatori tutte in bianco e nero */
 .organizzatore .filo { background: var(--viola); height: 8px; }
 .organizzatore-testo { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; }
 .organizzatore-testo .etichetta { color: var(--viola); }
