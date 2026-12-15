@@ -69,7 +69,7 @@ def testa(sito, titolo, base, descrizione="", percorso="", immagine=""):
 <a href="{base}{IDX}#come-arrivare">Come arrivare</a>
 <a href="{base}{IDX}#info">Info</a>
 <a class="menu-iscrizione" href="{base}iscrizione/{IDX}">Iscrizione</a>
-{f'<a class="ig" href="{e(sito["instagram_url"])}">Instagram ↗</a>' if sito.get('instagram_url') else ''}
+{f'<a class="ig" href="{e(sito["instagram_url"])}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">{ICONA_IG}</a>' if sito.get('instagram_url') else ''}
 </nav>
 </div>
 </header>
@@ -98,10 +98,17 @@ ANIMA_JS = """<script>
 </script>"""
 
 
+# Icone a linee disegnate per il sito (generiche: busta e macchina fotografica, non i loghi ufficiali)
+ICONA_MAIL = ('<svg class="icona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/>'
+              '<path d="M3.6 6.4 12 12.8l8.4-6.4"/></svg>')
+ICONA_IG = ('<svg class="icona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.2 6.5 9.6 4.5h4.8l1.4 2H19.5a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V8a1.5 1.5 0 0 1 1.5-1.5Z"/>'
+            '<circle cx="12" cy="13" r="3.8"/><circle cx="17.6" cy="9.4" r=".6" class="pieno"/></svg>')
+
+
 def piede(sito):
-    ig = (f'<a href="{e(sito["instagram_url"])}">{e(sito.get("instagram_nome") or "Instagram")} ↗</a>'
+    ig = (f'<a class="contatto" href="{e(sito["instagram_url"])}" target="_blank" rel="noopener"><span class="tondo">{ICONA_IG}</span><span>{e(sito.get("instagram_nome") or "Instagram")}</span></a>'
           if sito.get("instagram_url") else '<span class="segnaposto-testo">[account Instagram]</span>')
-    mail = (f'<a href="mailto:{e(sito["email"])}">{e(sito["email"])}</a>'
+    mail = (f'<a class="contatto" href="mailto:{e(sito["email"])}"><span class="tondo">{ICONA_MAIL}</span><span>{e(sito["email"])}</span></a>'
             if sito.get("email") else '<span class="segnaposto-testo">[email di contatto]</span>')
     return f"""</main>
 <footer class="piede" id="info">

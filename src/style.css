@@ -56,7 +56,9 @@ a:hover { color: var(--viola-scuro); }
 .menu { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .menu a { color: var(--inchiostro); text-decoration: none; padding: 12px 0; }
 .menu a:hover { color: var(--viola); }
-.menu a.ig { color: var(--viola); }
+.menu a.ig { color: var(--viola); display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 2px solid var(--viola); border-radius: 50%; transition: background .25s, color .25s; }
+.menu a.ig .icona { width: 22px; height: 22px; }
+.menu a.ig:hover, .menu a.ig:focus-visible { background: var(--viola); color: var(--carta); }
 
 /* Apertura: la croce (barra viola verticale + barra lime orizzontale), animata allo scorrimento */
 .apertura { position: relative; overflow: hidden; overflow: clip; min-height: calc(100svh - 73px); display: flex;
@@ -377,3 +379,13 @@ a:hover { color: var(--viola-scuro); }
 /* Iscrizioni spente: solo l'avviso */
 .iscrizione-chiusa { margin: 8px 0 0; font-family: var(--geo); font-weight: 700; font-size: clamp(18px, 1.6vw, 22px); }
 .iscrizione-chiusa::before { content: ""; display: inline-block; width: 28px; height: 10px; background: var(--malva); margin-right: 12px; vertical-align: middle; }
+
+/* Icone a linee (busta, macchina fotografica) */
+.icona { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.icona .pieno { fill: currentColor; }
+.piede a.contatto { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-top: 4px; }
+.piede a.contatto > span:last-child { background-image: linear-gradient(var(--lime), var(--lime)); background-size: 0 2px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .35s ease; padding-bottom: 2px; }
+.piede .tondo { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--lime); color: var(--lime); transition: background .3s, color .3s, transform .35s cubic-bezier(.3,1.6,.5,1); }
+.piede a.contatto:hover .tondo, .piede a.contatto:focus-visible .tondo { background: var(--lime); color: var(--inchiostro); transform: rotate(-10deg) scale(1.08); }
+.piede a.contatto:hover > span:last-child, .piede a.contatto:focus-visible > span:last-child { background-size: 100% 2px; }
+@media (prefers-reduced-motion: reduce) { .piede .tondo, .menu a.ig, .piede a.contatto > span:last-child { transition: none; } .piede a.contatto:hover .tondo { transform: none; } }
