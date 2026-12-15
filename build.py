@@ -346,16 +346,18 @@ def home(sito):
 (function () {{
   var ap = document.querySelector(".apertura");
   if (!ap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var v = ap.querySelector(".barra-v"), o = ap.querySelector(".barra-o"), att = false;
+  /* dove il browser supporta le animazioni legate allo scorrimento, la croce la muove il CSS (più fluido) */
+  if (window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()")) return;
+  var v = ap.querySelector(".barra-v"), o = ap.querySelector(".barra-o"), att = false, h = ap.offsetHeight;
   function aggiorna() {{
     att = false;
-    var p = Math.min(1, Math.max(0, window.scrollY / (ap.offsetHeight * 0.7)));
+    var p = Math.min(1, Math.max(0, window.scrollY / (h * 0.7)));
     var k = p * p * (3 - 2 * p);
     v.style.transform = "translate3d(0," + (-k * 100) + "%,0)";
     o.style.transform = "translate3d(" + (-k * 100) + "%,0,0)";
   }}
   window.addEventListener("scroll", function () {{ if (!att) {{ att = true; requestAnimationFrame(aggiorna); }} }}, {{ passive: true }});
-  window.addEventListener("resize", aggiorna);
+  window.addEventListener("resize", function () {{ h = ap.offsetHeight; aggiorna(); }});
   aggiorna();
 }})();
 </script>

@@ -79,6 +79,17 @@ a:hover { color: var(--viola-scuro); }
 .scorri:hover { color: var(--viola); }
 .scorri:hover span { transform: translateY(4px); }
 
+/* Croce che si scompone scorrendo: in CSS dove supportato (fuori dal thread principale, fluida anche su telefono);
+   altrimenti la muove lo script in fondo alla home. 70svh ≈ 70% dell'altezza dell'apertura. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .apertura .barra-v { animation: croce-su ease-in-out both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+    .barra-o { animation: croce-sinistra ease-in-out both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+    @keyframes croce-su { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -100%, 0); } }
+    @keyframes croce-sinistra { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
+  }
+}
+
 /* Presentazione */
 .presentazione { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px clamp(40px, 6vw, 96px); padding-top: 40px; padding-bottom: 112px; align-items: start; }
 .presentazione-testo h2 { margin: 0 0 18px; color: var(--viola); }
