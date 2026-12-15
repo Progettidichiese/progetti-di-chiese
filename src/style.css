@@ -374,3 +374,6 @@ a:hover { color: var(--viola-scuro); }
 
 /* Frase sotto il titolo "Iscrizione" */
 .iscrizione-intro { margin: 14px 0 0; max-width: 58ch; font-family: var(--geo); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; }
+/* Iscrizioni spente: solo l'avviso */
+.iscrizione-chiusa { margin: 8px 0 0; font-family: var(--geo); font-weight: 700; font-size: clamp(18px, 1.6vw, 22px); }
+.iscrizione-chiusa::before { content: ""; display: inline-block; width: 28px; height: 10px; background: var(--malva); margin-right: 12px; vertical-align: middle; }

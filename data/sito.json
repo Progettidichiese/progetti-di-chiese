@@ -49,6 +49,8 @@
     "Camilla Giussani"
   ],
   "iscrizione": {
+    "aperta": false,
+    "avviso_chiusa": "Il portale di iscrizione sarà disponibile prossimamente.",
     "introduzione": "La partecipazione al convegno è libera fino a esaurimento posti. Si consiglia la registrazione per prenotare il proprio posto in aula.",
     "architetti_url": "",
     "architetti_crediti": "",

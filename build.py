@@ -186,16 +186,9 @@ def pagina_iscrizione(sito):
     base = "../"
     i = sito.get("iscrizione", {})
     crediti = i.get("architetti_crediti") or "[numero di crediti formativi da specificare]"
-    return testa(sito, f"Iscrizione — {sito['titolo']}", base, f"Come iscriversi al convegno {sito['titolo']}, {sito['date']}.", "iscrizione/") + f"""
-<div class="wrap sezione">
-<a class="indietro" href="{base}{IDX}">← Torna al sito</a>
-<header class="pagina-testa">
-<p class="etichetta">{e(sito['titolo'])} · {e(sito['date'])}</p>
-<h1>Iscrizione</h1>
-{f'<p class="iscrizione-intro">{e(i["introduzione"])}</p>' if i.get("introduzione") else ""}
-<div class="barra-o-pagina" aria-hidden="true"></div>
-</header>
-<ul class="iscrizioni">
+    # Opzioni di iscrizione: spente finché "aperta" è false in data/sito.json (restano pronte per quando si riapre)
+    if i.get("aperta", True):
+        opzioni = f"""<ul class="iscrizioni">
 <li class="iscrizione">
 <span class="etichetta">Architetti</span>
 <h2 class="serif">Con crediti formativi</h2>
@@ -214,7 +207,19 @@ def pagina_iscrizione(sito):
 <p class="geo">Per gli studenti non è necessario iscriversi: basta presentarsi in aula.</p>
 <a class="pulsante secondario" href="{base}{IDX}#come-arrivare">Come arrivare</a>
 </li>
-</ul>
+</ul>"""
+    else:
+        opzioni = f'<p class="iscrizione-chiusa">{e(i.get("avviso_chiusa") or "Il portale di iscrizione sarà disponibile prossimamente.")}</p>'
+    return testa(sito, f"Iscrizione — {sito['titolo']}", base, f"Come iscriversi al convegno {sito['titolo']}, {sito['date']}.", "iscrizione/") + f"""
+<div class="wrap sezione">
+<a class="indietro" href="{base}{IDX}">← Torna al sito</a>
+<header class="pagina-testa">
+<p class="etichetta">{e(sito['titolo'])} · {e(sito['date'])}</p>
+<h1>Iscrizione</h1>
+{f'<p class="iscrizione-intro">{e(i["introduzione"])}</p>' if i.get("introduzione") else ""}
+<div class="barra-o-pagina" aria-hidden="true"></div>
+</header>
+{opzioni}
 </div>
 """ + piede(sito)
 

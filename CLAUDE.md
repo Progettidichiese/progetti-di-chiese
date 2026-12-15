@@ -32,6 +32,8 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 - Pagina separata `declaratoria/` (testo in `data/sito.json` → `declaratoria`, un elemento per paragrafo, *asterischi* = corsivo), raggiunta dal riquadro malva "Declaratoria →" sotto "Il convegno".
 - Pagina separata `iscrizione/` (voce di menu "Iscrizione" evidenziata), con frase sotto il titolo (`iscrizione.introduzione`: partecipazione libera fino a esaurimento posti, registrazione consigliata): architetti con crediti (portale Ordine), pubblico esterno (sito Polimi, sezione convegni), studenti senza iscrizione.
   Link e numero di crediti in `data/sito.json` → `iscrizione`; finché sono vuoti i pulsanti mostrano "link in arrivo".
+  Dal 15/12/2026 le opzioni sono SPENTE: `iscrizione.aperta: false` mostra solo `avviso_chiusa`
+  ("Il portale di iscrizione sarà disponibile prossimamente."). Per riaccenderle basta `aperta: true` (il codice delle tre schede è intatto).
 - Mappa OpenStreetMap incorporata e mostrata subito (nessun cookie di profilazione, a differenza di Google Maps, che richiederebbe il consenso);
   i pulsanti "Indicazioni stradali" e "Apri in Google Maps" aprono Google Maps in un'altra scheda.
   Luogo verificato: Aula De Donato = Campus Leonardo, Edificio 3, piano terra, Piazza Leonardo da Vinci 32.
