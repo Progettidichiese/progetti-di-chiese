@@ -30,7 +30,7 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 - Programma: `data/sito.json` → `programma` (giorni con voci {ora, testo, tipo: voce|sessione|pausa} + nota). Orari scritti all'italiana (14.30, 15.45–18.30).
 - Testi di presentazione e declaratoria giustificati con sillabazione; allineati a sinistra sotto i 600 px.
 - Pagina separata `declaratoria/` (testo in `data/sito.json` → `declaratoria`, un elemento per paragrafo, *asterischi* = corsivo), raggiunta dal riquadro malva "Declaratoria →" sotto "Il convegno".
-- Pagina separata `iscrizione/` (voce di menu "Iscrizione" evidenziata): architetti con crediti (portale Ordine), pubblico esterno (sito Polimi, sezione convegni), studenti senza iscrizione.
+- Pagina separata `iscrizione/` (voce di menu "Iscrizione" evidenziata), con frase sotto il titolo (`iscrizione.introduzione`: partecipazione libera fino a esaurimento posti, registrazione consigliata): architetti con crediti (portale Ordine), pubblico esterno (sito Polimi, sezione convegni), studenti senza iscrizione.
   Link e numero di crediti in `data/sito.json` → `iscrizione`; finché sono vuoti i pulsanti mostrano "link in arrivo".
 - Mappa OpenStreetMap incorporata e mostrata subito (nessun cookie di profilazione, a differenza di Google Maps, che richiederebbe il consenso);
   i pulsanti "Indicazioni stradali" e "Apri in Google Maps" aprono Google Maps in un'altra scheda.

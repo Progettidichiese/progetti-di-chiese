@@ -192,6 +192,7 @@ def pagina_iscrizione(sito):
 <header class="pagina-testa">
 <p class="etichetta">{e(sito['titolo'])} · {e(sito['date'])}</p>
 <h1>Iscrizione</h1>
+{f'<p class="iscrizione-intro">{e(i["introduzione"])}</p>' if i.get("introduzione") else ""}
 <div class="barra-o-pagina" aria-hidden="true"></div>
 </header>
 <ul class="iscrizioni">
