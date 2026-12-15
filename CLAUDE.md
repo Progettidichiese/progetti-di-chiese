@@ -65,11 +65,12 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 - style.css è richiamato con ?v=<hash> perché GitHub Pages fa tenere ai browser copie vecchie per circa 10 minuti (non in ANTEPRIMA).
 - Font ufficiali dal kit Adobe Fonts (Web Project "progetti di chiese", ID `hst8san`, costante ADOBE_KIT in build.py),
   nomi CSS verificati leggendo https://use.typekit.net/hst8san.css il 19/11/2026:
-  `itc-bodoni-seventytwo-pro` 400/700 (titoli), `itc-avant-garde-gothic-pro` 300 = Book / 700 (testo),
-  `neue-haas-grotesk-text` 400/700 (maiuscoletti, etichette, menu). Nel kit anche neue-haas-grotesk-display, libre-bodoni, bodoni-std (non usati).
+  `itc-bodoni-seventytwo-pro` 400/700: titoli, date, nomi (ovunque `--serif`/`--titolo`).
+  `sets-grotesk-l` 100/400/700 (solo normale, niente corsivo): TUTTO il resto (`--geo` testi e `--grot` menu/etichette), dal 15/12/2026,
+  al posto di ITC Avant Garde e Neue Haas Grotesk (ancora nel kit ma non usati, come libre-bodoni e bodoni-std).
   Titolo "Progetti di chiese": confermato da InDesign Bodoni 72 Bold, 87/92 pt → line-height 1.08 (1.12 su telefono)
   con Bodoni 72; nell'anteprima (font sostitutivo, ascendenti più alti) 1.2 per non far toccare g e h.
-  Fallback: sostituti OFL ospitati in src/pubblici/fonts (Bodoni Moda, Questrial, Inter Tight), usati anche nell'anteprima su Claude
+  Fallback: sostituti OFL ospitati in src/pubblici/fonts (Bodoni Moda; Inter Tight per Sets Grotesk; Questrial non più usato), usati anche nell'anteprima su Claude
   (lì use.typekit.net è bloccato). Il kit funziona solo finché l'abbonamento Creative Cloud del proprietario è attivo.
   MAI caricare file di font commerciali nel repository (è pubblico): i file desktop forniti (Bodoni 72, Bodoni MT, Minion Pro,
   Neue Haas da fonnts.com) non hanno licenza web.
