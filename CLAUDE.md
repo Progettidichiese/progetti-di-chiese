@@ -21,11 +21,11 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   Fonte: Word "2027_CONVEGNO_Progetti_di_chiese_programma" (DRAFT 03.12). Macrocategoria unica "Relatori" (26 nomi), in ordine
   alfabetico per cognome: relatori delle tre sessioni + moderatori (Longhi, Donaire García de Mora, Fusari, Faroldi) + tavola rotonda
   (Boeri, Bordoni, Bressan, Bricolo, Leto, Ruffini). Esclusi saluti istituzionali e chi solo "introduce" (Daprà).
-  Affiliazioni nascoste per ora: `mostra_affiliazioni: false` (restano salvate nel campo `affiliazione` per i relatori delle sessioni;
+  Affiliazioni MOSTRATE di nuovo dal 15/12/2026 pomeriggio (`mostra_affiliazioni: true`; in inglese i tre temi tradotti in sito.en.json → relatori). Prima erano nascoste: `mostra_affiliazioni: false` (restano salvate nel campo `affiliazione` per i relatori delle sessioni;
   per Dall’Asta, Introini, Martin c'è il tema dell'intervento; Felipe Assadi Arquitectos verificato).
   Animazione: su computer il nome si ingrandisce al passaggio del mouse; su telefono (≤700 px) effetto "ruota" tipo sveglia iPhone
   (nome al centro dello schermo più grande, gli altri ruotati e sfumati); disattivati con riduci movimento.
-  Sul telefono una fascia malva (`.fascia-ruota`, position: sticky al centro dello schermo, alta come una riga = 56 px) resta ferma
+  Sul telefono una fascia malva (`.fascia-ruota`, position: sticky al centro dello schermo, alta come una riga = 72 px, per far stare nome + affiliazione) resta ferma
   dietro i nomi che le scorrono sopra; all'inizio e alla fine dell'elenco accompagna il primo/ultimo nome. Prospettiva per singolo nome
   (perspective() nel transform), non sul contenitore, per non sfalsare i nomi rispetto alla fascia.
   La ruota è in CSS con `animation-timeline: view()` (fluida, fuori dal thread principale; Chrome/Android, Safari 26+);
