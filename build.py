@@ -301,34 +301,44 @@ def home(sito):
 </div>
 </section>
 <script>
-/* Relatori su telefono: il nome al centro dello schermo si ingrandisce, gli altri ruotano come una ruota */
+/* Relatori su telefono: il nome al centro dello schermo si ingrandisce, gli altri ruotano come una ruota.
+   Le posizioni si misurano una volta sola (e al ridimensionamento): durante lo scorrimento solo calcoli, niente letture di layout. */
 (function () {{
   var lista = document.querySelector(".nomi.con-affiliazione");
   if (!lista) return;
+  if (window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) return; /* lo fa già il CSS */
   var mq = window.matchMedia("(max-width: 700px)"), rm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var voci = Array.prototype.slice.call(lista.children), att = false;
+  var voci = Array.prototype.slice.call(lista.children), centri = [], attivo = false, att = false, vh = 0;
+  function yAssoluta(el) {{ var y = 0; while (el) {{ y += el.offsetTop; el = el.offsetParent; }} return y; }}
+  function misura() {{
+    attivo = mq.matches && !rm.matches;
+    lista.classList.toggle("ruota", attivo);
+    if (!attivo) {{ voci.forEach(function (v) {{ v.style.transform = ""; v.style.opacity = ""; }}); return; }}
+    vh = window.innerHeight;
+    centri = voci.map(function (v) {{ return yAssoluta(v) + v.offsetHeight / 2; }});
+    chiedi();
+  }}
   function aggiorna() {{
     att = false;
-    if (!mq.matches || rm.matches) {{
-      lista.classList.remove("ruota");
-      voci.forEach(function (v) {{ v.style.transform = ""; v.style.opacity = ""; }});
-      return;
+    if (!attivo) return;
+    var meta = vh / 2, centro = window.scrollY + meta;
+    for (var k = 0; k < voci.length; k++) {{
+      var d = (centri[k] - centro) / meta;
+      if (d > 1.3 || d < -1.3) {{ if (voci[k]._fuori) continue; voci[k]._fuori = true; d = d > 0 ? 1 : -1; }}
+      else voci[k]._fuori = false;
+      d = Math.max(-1, Math.min(1, d));
+      var a = Math.abs(d), vicino = Math.max(0, 1 - a / 0.3);
+      var scala = 0.9 + 0.1 * (1 - a) + 0.16 * vicino * vicino;
+      voci[k].style.transform = "rotateX(" + (-d * 40).toFixed(1) + "deg) scale(" + scala.toFixed(3) + ")";
+      voci[k].style.opacity = (1 - 0.6 * a * a).toFixed(2);
     }}
-    lista.classList.add("ruota");
-    var meta = window.innerHeight / 2;
-    voci.forEach(function (v) {{
-      var r = v.getBoundingClientRect();
-      var d = Math.max(-1, Math.min(1, (r.top + r.height / 2 - meta) / meta));
-      var a = Math.abs(d), vicino = Math.max(0, 1 - a / 0.35);
-      var scala = 0.88 + 0.12 * (1 - a) + 0.2 * vicino * vicino;
-      v.style.transform = "rotateX(" + (-d * 55).toFixed(1) + "deg) scale(" + scala.toFixed(3) + ")";
-      v.style.opacity = (1 - 0.7 * Math.pow(a, 1.3)).toFixed(3);
-    }});
   }}
   function chiedi() {{ if (!att) {{ att = true; requestAnimationFrame(aggiorna); }} }}
   window.addEventListener("scroll", chiedi, {{ passive: true }});
-  window.addEventListener("resize", chiedi);
-  aggiorna();
+  window.addEventListener("resize", misura);
+  window.addEventListener("load", misura);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(misura);
+  misura();
 }})();
 </script>
 <script>

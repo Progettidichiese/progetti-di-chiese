@@ -15,7 +15,9 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   per Dall’Asta, Introini e Martin (contributi interdisciplinari) al posto dello studio c'è il tema dell'intervento.
   Esclusi saluti istituzionali, moderatori e tavola rotonda. Studio di Felipe Assadi (non indicato nel Word) = Felipe Assadi Arquitectos, verificato.
   Animazione: su computer il nome si ingrandisce al passaggio del mouse; su telefono (≤700 px) effetto "ruota" tipo sveglia iPhone
-  (nome al centro dello schermo più grande, gli altri ruotati e sfumati), script in fondo alla home; disattivati con riduci movimento.
+  (nome al centro dello schermo più grande, gli altri ruotati e sfumati); disattivati con riduci movimento.
+  La ruota è in CSS con `animation-timeline: view()` (fluida, fuori dal thread principale; Chrome/Android, Safari 26+);
+  lo script in fondo alla home fa da riserva solo se il browser non la supporta (posizioni misurate una volta, niente letture di layout allo scorrimento).
 - Testi fissi del convegno (titolo, date, organizzatori con bio, luogo e indicazioni, contatti, Instagram): `data/sito.json`.
   Foto degli organizzatori (non riservate): `src/pubblici/organizzatori/<file>` + campo `foto`.
 - Ordine della home: apertura · presentazione (testo + Declaratoria) · Organizzatori (responsabili scientifici con foto, poi Comitato scientifico e Comitato organizzativo come elenchi di soli nomi) · Relatori (nome + affiliazione) · Programma · Come arrivare · piede.
