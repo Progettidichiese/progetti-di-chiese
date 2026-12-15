@@ -158,13 +158,16 @@
       "nome": "Elisa Boeri"
     },
     {
-      "nome": "Umberto Bordoni"
+      "nome": "Umberto Bordoni",
+      "affiliazione": "Diocesi di Milano"
     },
     {
-      "nome": "Luca Bressan"
+      "nome": "Luca Bressan",
+      "affiliazione": "Diocesi di Milano"
     },
     {
-      "nome": "Filippo Bricolo"
+      "nome": "Filippo Bricolo",
+      "affiliazione": "Politecnico di Milano"
     },
     {
       "nome": "Andrea Dall’Asta",
@@ -177,17 +180,20 @@
       "nome": "Emilio Faroldi"
     },
     {
-      "nome": "Davide Fusari"
+      "nome": "Davide Fusari",
+      "affiliazione": "Architetto"
     },
     {
       "nome": "Marco Introini",
       "affiliazione": "Fotografia e architettura sacra"
     },
     {
-      "nome": "Francesca Leto"
+      "nome": "Francesca Leto",
+      "affiliazione": "Architetto e liturgista"
     },
     {
-      "nome": "Andrea Longhi"
+      "nome": "Andrea Longhi",
+      "affiliazione": "Politecnico di Torino"
     },
     {
       "nome": "Sara Martin",
@@ -198,7 +204,8 @@
       "affiliazione": "Matos Gameiro arquitectos"
     },
     {
-      "nome": "Marco Ruffini"
+      "nome": "Marco Ruffini",
+      "affiliazione": "Cappellano universitario"
     },
     {
       "nome": "Benedikt Schulz",
