@@ -84,4 +84,4 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 
 ## Da fare
 - Dominio proprio: file `CNAME` nella radice + DNS presso il registrar + aggiornare `url_sito`.
-- Programma completo (ora solo di massima), email, account Instagram (`data/sito.json`).
+- Programma completo (ora solo di massima) (`data/sito.json`). Contatti inseriti il 15/12/2026: progettidichiese@polimi.it, instagram.com/progettidichiese (voce "Instagram ↗" anche nel menu).
