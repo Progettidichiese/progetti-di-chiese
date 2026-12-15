@@ -25,15 +25,85 @@ IDX = "index.html" if (os.environ.get("ANTEPRIMA") or os.environ.get("LOCALE")) 
 SENZA_ADOBE = bool(os.environ.get("ANTEPRIMA"))
 
 
+# Lingua della pagina in costruzione: "it" (radice del sito) o "en" (cartella en/)
+LINGUA = "it"
+LP = ""  # prefisso delle pagine nella lingua corrente ("" oppure "en/")
+
+# Testi fissi dell'interfaccia in inglese (i testi del convegno sono in data/sito.en.json)
+EN = {
+    "Principale": "Main",
+    "Organizzatori": "Organisers",
+    "Relatori": "Speakers",
+    "Programma": "Programme",
+    "Come arrivare": "Getting there",
+    "Contatti": "Contacts",
+    "Iscrizione": "Registration",
+    "Lingua": "Language",
+    "Torna al sito": "Back to the website",
+    "Declaratoria": "Statement",
+    "Declaratoria del convegno": "Statement of the conference",
+    "Iscrizione al convegno": "Register for the conference",
+    "Come iscriversi al convegno": "How to register for the conference",
+    "Presentazione": "Introduction",
+    "Il convegno": "The conference",
+    "Responsabili scientifici": "Scientific directors",
+    "Comitato scientifico": "Scientific committee",
+    "Comitato organizzativo": "Organising committee",
+    "Scopri i relatori": "Meet the speakers",
+    "In metropolitana": "By metro",
+    "Indicazioni stradali": "Directions",
+    "Apri in Google Maps": "Open in Google Maps",
+    "Mappa": "Map",
+    "Ritratto di": "Portrait of",
+    "[Foto]": "[Photo]",
+    "[Ruolo, dipartimento]": "[Role, department]",
+    "[Biografia breve, 4–6 righe.]": "[Short biography, 4–6 lines.]",
+    "L’elenco dei relatori sarà pubblicato prossimamente.": "The list of speakers will be published soon.",
+    "[Il programma delle due giornate sarà pubblicato qui.]": "[The programme of the two days will be published here.]",
+    "[I contatti saranno pubblicati qui.]": "[Contact details will be published here.]",
+    "link in arrivo": "link coming soon",
+    "Architetti": "Architects",
+    "Con crediti formativi": "With CPD credits",
+    "Gli architetti che desiderano ottenere i crediti formativi professionali devono iscriversi tramite la piattaforma dell’Ordine degli Architetti. Crediti riconosciuti:":
+        "Architects wishing to obtain professional CPD credits must register through the platform of the Order of Architects. Credits awarded:",
+    "[numero di crediti formativi da specificare]": "[number of CPD credits to be confirmed]",
+    "Iscriviti sul portale dell’Ordine": "Register on the Order’s portal",
+    "Pubblico": "Public",
+    "Partecipanti esterni": "External participants",
+    "Chi partecipa senza richiedere crediti formativi si iscrive dalla sezione convegni del sito del Politecnico di Milano.":
+        "Participants not requesting CPD credits register through the conferences section of the Politecnico di Milano website.",
+    "Iscriviti sul sito del Politecnico": "Register on the Politecnico website",
+    "Studenti": "Students",
+    "Nessuna iscrizione": "No registration",
+    "Per gli studenti non è necessario iscriversi: basta presentarsi in aula.": "Students do not need to register: simply come to the lecture hall.",
+}
+
+
+def t(testo):
+    """Testo dell'interfaccia nella lingua della pagina."""
+    return EN.get(testo, testo) if LINGUA == "en" else testo
+
+
 def breve(t, n=155):
     """Accorcia un testo per le anteprime senza spezzare le parole."""
     t = " ".join(str(t).split())
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+def selettore_lingua(base, percorso):
+    """ITA / ENG: porta alla stessa pagina nell'altra lingua."""
+    voci = []
+    for codice, sigla, nome, pref in (("it", "ITA", "Italiano", ""), ("en", "ENG", "English", "en/")):
+        if codice == LINGUA:
+            voci.append(f'<span class="lingua-attiva" aria-current="true" title="{nome}">{sigla}</span>')
+        else:
+            voci.append(f'<a href="{base}{pref}{percorso}{IDX}" hreflang="{codice}" lang="{codice}" title="{nome}">{sigla}</a>')
+    return f'<span class="lingue" role="group" aria-label="{t("Lingua")}">{voci[0]}<span class="lingue-sep" aria-hidden="true">/</span>{voci[1]}</span>'
+
+
 def testa(sito, titolo, base, descrizione="", percorso="", immagine=""):
     return f"""<!doctype html>
-<html lang="it">
+<html lang="{LINGUA}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,10 +111,12 @@ def testa(sito, titolo, base, descrizione="", percorso="", immagine=""):
 <meta name="description" content="{e(descrizione or sito['sottotitolo'])}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(sito['titolo'])}">
-<meta property="og:locale" content="it_IT">
+<meta property="og:locale" content="{"en_GB" if LINGUA == "en" else "it_IT"}">
+<link rel="alternate" hreflang="it" href="{e(sito.get('url_sito', '').rstrip('/'))}/{e(percorso)}">
+<link rel="alternate" hreflang="en" href="{e(sito.get('url_sito', '').rstrip('/'))}/en/{e(percorso)}">
 <meta property="og:title" content="{e(titolo)}">
 <meta property="og:description" content="{e(descrizione or sito['sottotitolo'])}">
-<meta property="og:url" content="{e(sito.get('url_sito', '').rstrip('/'))}/{e(percorso)}">
+<meta property="og:url" content="{e(sito.get('url_sito', '').rstrip('/'))}/{LP}{e(percorso)}">
 <meta property="og:image" content="{e(sito.get('url_sito', '').rstrip('/'))}/{e(immagine or 'condivisione.jpg')}">
 {'' if immagine else '<meta property="og:image:width" content="1200">' + chr(10) + '<meta property="og:image:height" content="630">'}
 <meta property="og:image:alt" content="{e(sito['titolo'])} — {e(sito['sottotitolo'])}, {e(sito['date'])}, {e(sito['sede'])}">
@@ -62,15 +134,15 @@ def testa(sito, titolo, base, descrizione="", percorso="", immagine=""):
 <body>
 <header class="testata">
 <div class="wrap">
-<a class="marchio" href="{base}{IDX}"><span class="serif">{e(sito['titolo'])}</span></a>
-<nav class="menu" aria-label="Principale">
-<a href="{base}{IDX}#organizzatori">Organizzatori</a>
-<a href="{base}{IDX}#relatori">Relatori</a>
-<a href="{base}{IDX}#programma">Programma</a>
-<a href="{base}{IDX}#come-arrivare">Come arrivare</a>
-<a href="{base}{IDX}#contatti">Contatti</a>
-<a class="menu-iscrizione" href="{base}iscrizione/{IDX}">Iscrizione</a>
-{f'<a class="ig" href="{e(sito["instagram_url"])}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">{ICONA_IG}</a>' if sito.get('instagram_url') else ''}
+<a class="marchio" href="{base}{LP}{IDX}"><span class="serif">{e(sito['titolo'])}</span></a>
+<nav class="menu" aria-label="{t('Principale')}">
+<a href="{base}{LP}{IDX}#organizzatori">{t('Organizzatori')}</a>
+<a href="{base}{LP}{IDX}#relatori">{t('Relatori')}</a>
+<a href="{base}{LP}{IDX}#programma">{t('Programma')}</a>
+<a href="{base}{LP}{IDX}#come-arrivare">{t('Come arrivare')}</a>
+<a href="{base}{LP}{IDX}#contatti">{t('Contatti')}</a>
+<a class="menu-iscrizione" href="{base}{LP}iscrizione/{IDX}">{t('Iscrizione')}</a>
+{selettore_lingua(base, percorso)}
 </nav>
 </div>
 </header>
@@ -128,22 +200,22 @@ def piede(sito):
 
 
 def scheda_organizzatore(o, base):
-    foto = (f'<img src="{base}organizzatori/{e(o["foto"])}" alt="Ritratto di {e(o["nome"])}" loading="lazy">' if o.get("foto")
-            else '<div class="segnaposto"><span class="etichetta segnaposto-testo">[Foto]</span></div>')
+    foto = (f'<img src="{base}organizzatori/{e(o["foto"])}" alt="{t('Ritratto di')} {e(o["nome"])}" loading="lazy">' if o.get("foto")
+            else f'<div class="segnaposto"><span class="etichetta segnaposto-testo">{t("[Foto]")}</span></div>')
     return f"""<li class="organizzatore">
 <div class="ritratto">{foto}</div>
 <div class="filo"></div>
 <div class="organizzatore-testo">
-<span class="etichetta">{e(o.get('ruolo')) or '[Ruolo, dipartimento]'}</span>
+<span class="etichetta">{e(o.get('ruolo')) or t('[Ruolo, dipartimento]')}</span>
 <h3 class="serif">{e(o['nome'])}</h3>
-<p class="geo">{e(o.get('bio')) or '[Biografia breve, 4–6 righe.]'}</p>
+<p class="geo">{e(o.get('bio')) or t('[Biografia breve, 4–6 righe.]')}</p>
 </div>
 </li>"""
 
 
 def elenco_relatori(relatori, con_affiliazione=True):
     if not relatori:
-        return '<p class="in-arrivo">L’elenco dei relatori sarà pubblicato prossimamente.</p>'
+        return f'<p class="in-arrivo">{t("L’elenco dei relatori sarà pubblicato prossimamente.")}</p>'
     voci = "".join(
         f'<li><span class="nome">{e(r.get("nome"))}</span>'
         + (f'<span class="affiliazione">{e(r["affiliazione"])}</span>' if con_affiliazione and r.get("affiliazione") else "")
@@ -165,7 +237,7 @@ def elenco_nomi(titolo, nomi):
 def pulsante(url, testo):
     if url:
         return f'<a class="pulsante" href="{e(url)}">{e(testo)} ↗</a>'
-    return f'<span class="pulsante disattivo" aria-disabled="true">{e(testo)} · link in arrivo</span>'
+    return f'<span class="pulsante disattivo" aria-disabled="true">{e(testo)} · {t("link in arrivo")}</span>'
 
 
 def corsivo(t):
@@ -175,58 +247,58 @@ def corsivo(t):
 
 
 def pagina_declaratoria(sito):
-    base = "../"
+    base = "../../" if LINGUA == "en" else "../"
     paragrafi = "\n".join(f"<p>{corsivo(t)}</p>" for t in sito.get("declaratoria", []))
-    return testa(sito, f"Declaratoria — {sito['titolo']}", base, f"Declaratoria del convegno {sito['titolo']}, {sito['date']}.", "declaratoria/") + f"""
+    return testa(sito, f"{t('Declaratoria')} — {sito['titolo']}", base, f"{t('Declaratoria del convegno')} {sito['titolo']}, {sito['date']}.", "declaratoria/") + f"""
 <div class="wrap sezione">
-<a class="indietro" href="{base}{IDX}">← Torna al sito</a>
+<a class="indietro" href="{base}{LP}{IDX}">← {t('Torna al sito')}</a>
 <header class="pagina-testa">
 <p class="etichetta">{e(sito['titolo'])} · {e(sito['date'])}</p>
-<h1>Declaratoria</h1>
+<h1>{t('Declaratoria')}</h1>
 <div class="barra-o-pagina" aria-hidden="true"></div>
 </header>
 <div class="testo-lungo">
 {paragrafi}
 </div>
-<a class="pulsante secondario" href="{base}iscrizione/{IDX}">Iscrizione al convegno</a>
+<a class="pulsante secondario" href="{base}{LP}iscrizione/{IDX}">{t('Iscrizione al convegno')}</a>
 </div>
 """ + piede(sito)
 
 
 def pagina_iscrizione(sito):
-    base = "../"
+    base = "../../" if LINGUA == "en" else "../"
     i = sito.get("iscrizione", {})
-    crediti = i.get("architetti_crediti") or "[numero di crediti formativi da specificare]"
+    crediti = i.get("architetti_crediti") or t("[numero di crediti formativi da specificare]")
     # Opzioni di iscrizione: spente finché "aperta" è false in data/sito.json (restano pronte per quando si riapre)
     if i.get("aperta", True):
         opzioni = f"""<ul class="iscrizioni">
 <li class="iscrizione">
-<span class="etichetta">Architetti</span>
-<h2 class="serif">Con crediti formativi</h2>
-<p class="geo">Gli architetti che desiderano ottenere i crediti formativi professionali devono iscriversi tramite la piattaforma dell’Ordine degli Architetti. Crediti riconosciuti: {e(crediti)}.</p>
-{pulsante(i.get("architetti_url"), "Iscriviti sul portale dell’Ordine")}
+<span class="etichetta">{t('Architetti')}</span>
+<h2 class="serif">{t('Con crediti formativi')}</h2>
+<p class="geo">{t("Gli architetti che desiderano ottenere i crediti formativi professionali devono iscriversi tramite la piattaforma dell’Ordine degli Architetti. Crediti riconosciuti:")} {e(crediti)}.</p>
+{pulsante(i.get("architetti_url"), t("Iscriviti sul portale dell’Ordine"))}
 </li>
 <li class="iscrizione">
-<span class="etichetta">Pubblico</span>
-<h2 class="serif">Partecipanti esterni</h2>
-<p class="geo">Chi partecipa senza richiedere crediti formativi si iscrive dalla sezione convegni del sito del Politecnico di Milano.</p>
-{pulsante(i.get("privati_url"), "Iscriviti sul sito del Politecnico")}
+<span class="etichetta">{t('Pubblico')}</span>
+<h2 class="serif">{t('Partecipanti esterni')}</h2>
+<p class="geo">{t("Chi partecipa senza richiedere crediti formativi si iscrive dalla sezione convegni del sito del Politecnico di Milano.")}</p>
+{pulsante(i.get("privati_url"), t("Iscriviti sul sito del Politecnico"))}
 </li>
 <li class="iscrizione studenti">
-<span class="etichetta">Studenti</span>
-<h2 class="serif">Nessuna iscrizione</h2>
-<p class="geo">Per gli studenti non è necessario iscriversi: basta presentarsi in aula.</p>
-<a class="pulsante secondario" href="{base}{IDX}#come-arrivare">Come arrivare</a>
+<span class="etichetta">{t('Studenti')}</span>
+<h2 class="serif">{t('Nessuna iscrizione')}</h2>
+<p class="geo">{t("Per gli studenti non è necessario iscriversi: basta presentarsi in aula.")}</p>
+<a class="pulsante secondario" href="{base}{LP}{IDX}#come-arrivare">{t("Come arrivare")}</a>
 </li>
 </ul>"""
     else:
         opzioni = f'<p class="iscrizione-chiusa">{e(i.get("avviso_chiusa") or "Il portale di iscrizione sarà disponibile prossimamente.")}</p>'
-    return testa(sito, f"Iscrizione — {sito['titolo']}", base, f"Come iscriversi al convegno {sito['titolo']}, {sito['date']}.", "iscrizione/") + f"""
+    return testa(sito, f"{t('Iscrizione')} — {sito['titolo']}", base, f"{t('Come iscriversi al convegno')} {sito['titolo']}, {sito['date']}.", "iscrizione/") + f"""
 <div class="wrap sezione">
-<a class="indietro" href="{base}{IDX}">← Torna al sito</a>
+<a class="indietro" href="{base}{LP}{IDX}">← {t('Torna al sito')}</a>
 <header class="pagina-testa">
 <p class="etichetta">{e(sito['titolo'])} · {e(sito['date'])}</p>
-<h1>Iscrizione</h1>
+<h1>{t('Iscrizione')}</h1>
 {f'<p class="iscrizione-intro">{e(i["introduzione"])}</p>' if i.get("introduzione") else ""}
 <div class="barra-o-pagina" aria-hidden="true"></div>
 </header>
@@ -242,7 +314,7 @@ def contatti_html(sito):
     if sito.get("instagram_url"):
         voci.append(f'<li><span class="etichetta">Instagram</span><a class="contatto" href="{e(sito["instagram_url"])}" target="_blank" rel="noopener">{ICONA_IG}<span>{e(sito.get("instagram_nome") or "Instagram")}</span></a></li>')
     if not voci:
-        return '<p class="in-arrivo">[I contatti saranno pubblicati qui.]</p>'
+        return f'<p class="in-arrivo">{t("[I contatti saranno pubblicati qui.]")}</p>'
     return f'<ul class="contatti">{"".join(voci)}</ul>'
 
 
@@ -254,7 +326,7 @@ def data_apertura(date):
 
 def programma_html(prog):
     if not prog:
-        return '<p class="in-arrivo">[Il programma delle due giornate sarà pubblicato qui.]</p>'
+        return f'<p class="in-arrivo">{t("[Il programma delle due giornate sarà pubblicato qui.]")}</p>'
     giorni = []
     for g in prog.get("giorni", []):
         voci = "".join(
@@ -269,7 +341,7 @@ def programma_html(prog):
 
 
 def home(sito):
-    base = "./"
+    base = "../" if LINGUA == "en" else "./"
     organizzatori = "\n".join(scheda_organizzatore(o, base) for o in sito.get("organizzatori", []))
     luogo = sito.get("luogo", {})
     coord = f'{luogo.get("lat")},{luogo.get("lng")}'
@@ -279,64 +351,64 @@ def home(sito):
                f"&amp;layer=mapnik&amp;marker={la:.6f}%2C{lo:.6f}")
     url_mappa = luogo.get("maps_url") or f"https://www.google.com/maps/search/?api=1&query={coord}"
     return testa(sito, f"{sito['titolo']} — {sito['sottotitolo']}", base, breve(sito["presentazione"])) + f"""
-<section class="apertura" aria-label="Presentazione">
+<section class="apertura" aria-label="{t('Presentazione')}">
 <div class="barra-v" aria-hidden="true"></div>
 <div class="apertura-corpo">
 <p class="occhiello">{'<span class="sep" aria-hidden="true"> · </span>'.join(f'<span>{e(t)}</span>' for t in sito['tipo'])}</p>
 <p class="data-grande">{data_apertura(sito['date'])}</p>
 <p class="luogo"><strong>{e(sito['sede'])}</strong></p>
-<h1>Progetti<br>di chiese</h1>
+<h1>{"<br>".join(e(r) for r in sito.get("titolo_righe", ["Progetti", "di chiese"]))}</h1>
 <div class="barra-o" aria-hidden="true"></div>
 <p class="sottotitolo">{e(sito['sottotitolo'])}</p>
-<a class="scorri" href="{base}{IDX}#relatori">Scopri i relatori <span aria-hidden="true">↓</span></a>
+<a class="scorri" href="{base}{LP}{IDX}#relatori">{t('Scopri i relatori')} <span aria-hidden="true">↓</span></a>
 </div>
 </section>
-<section class="wrap presentazione" aria-label="Il convegno">
+<section class="wrap presentazione" aria-label="{t('Il convegno')}">
 <div class="presentazione-testo">
-<h2 class="etichetta">Il convegno</h2>
+<h2 class="etichetta">{t('Il convegno')}</h2>
 <p>{e(sito['presentazione'])}</p>
-{f'<a class="link-declaratoria" href="{base}declaratoria/{IDX}">Declaratoria <span aria-hidden="true">→</span></a>' if sito.get('declaratoria') else ''}
+{f'<a class="link-declaratoria" href="{base}{LP}declaratoria/{IDX}">{t('Declaratoria')} <span aria-hidden="true">→</span></a>' if sito.get('declaratoria') else ''}
 </div>
 </section>
 <section class="wrap sezione" id="organizzatori">
-<div class="sezione-testa"><h2>Organizzatori</h2><p>Responsabili scientifici</p></div>
+<div class="sezione-testa"><h2>{t('Organizzatori')}</h2><p>{t('Responsabili scientifici')}</p></div>
 <ul class="organizzatori">
 {organizzatori}
 </ul>
-{elenco_nomi("Comitato scientifico", sito.get("comitato_scientifico", []))}
-{elenco_nomi("Comitato organizzativo", sito.get("comitato_organizzativo", []))}
+{elenco_nomi(t("Comitato scientifico"), sito.get("comitato_scientifico", []))}
+{elenco_nomi(t("Comitato organizzativo"), sito.get("comitato_organizzativo", []))}
 </section>
 <section class="wrap sezione" id="relatori">
-<div class="sezione-testa"><h2>Relatori</h2></div>
+<div class="sezione-testa"><h2>{t('Relatori')}</h2></div>
 {elenco_relatori(sito.get("relatori", []), sito.get("mostra_affiliazioni", True))}
 </section>
 <section class="wrap sezione" id="programma">
-<div class="sezione-testa"><h2>Programma</h2></div>
+<div class="sezione-testa"><h2>{t('Programma')}</h2></div>
 {programma_html(sito.get("programma"))}
 </section>
 <section class="wrap sezione" id="come-arrivare">
-<div class="sezione-testa"><h2>Come arrivare</h2><p>{e(sito['date'])}</p></div>
+<div class="sezione-testa"><h2>{t('Come arrivare')}</h2><p>{e(sito['date'])}</p></div>
 <div class="arrivo">
 <div class="arrivo-testo">
 <p class="arrivo-aula serif">{e(sito['aula'])}</p>
 <p class="arrivo-dove"><strong>{e(sito['sede'])}</strong><br>{e(luogo.get('campus'))} · {e(luogo.get('edificio'))}<br>{e(luogo.get('indirizzo'))}</p>
 <div class="arrivo-mezzi">
-<span class="etichetta">In metropolitana</span>
+<span class="etichetta">{t('In metropolitana')}</span>
 <p>{e(luogo.get('metro'))}</p>
 </div>
 <div class="collegamenti">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination={coord}">Indicazioni stradali ↗</a>
-<a href="{e(url_mappa)}">Apri in Google Maps ↗</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination={coord}">{t('Indicazioni stradali')} ↗</a>
+<a href="{e(url_mappa)}">{t('Apri in Google Maps')} ↗</a>
 </div>
 </div>
 <div class="mappa">
-<iframe src="{osm_url}" title="Mappa: {e(sito['aula'])}, {e(sito['sede'])}, {e(luogo.get('indirizzo'))}" loading="lazy"></iframe>
+<iframe src="{osm_url}" title="{t('Mappa')}: {e(sito['aula'])}, {e(sito['sede'])}, {e(luogo.get('indirizzo'))}" loading="lazy"></iframe>
 <a class="mappa-crediti" href="https://www.openstreetmap.org/?mlat={luogo.get('lat')}&amp;mlon={luogo.get('lng')}#map=18/{luogo.get('lat')}/{luogo.get('lng')}">© OpenStreetMap</a>
 </div>
 </div>
 </section>
 <section class="wrap sezione" id="contatti">
-<div class="sezione-testa"><h2>Contatti</h2></div>
+<div class="sezione-testa"><h2>{t('Contatti')}</h2></div>
 {contatti_html(sito)}
 </section>
 <script>
@@ -402,6 +474,17 @@ def home(sito):
 """ + piede(sito)
 
 
+def unisci(base, sopra):
+    """Testi inglesi (sito.en.json) sopra quelli italiani: ciò che manca resta com'è in sito.json."""
+    if isinstance(base, dict) and isinstance(sopra, dict):
+        r = dict(base)
+        for k, v in sopra.items():
+            if not k.startswith("_"):
+                r[k] = unisci(base.get(k), v)
+        return r
+    return sopra
+
+
 def main():
     sito = json.loads((ROOT / "data" / "sito.json").read_text("utf-8"))
     if OUT.exists():
@@ -415,12 +498,18 @@ def main():
         shutil.copy(ROOT / "CNAME", OUT / "CNAME")
     if (ROOT / "src" / "pubblici").exists():
         shutil.copytree(ROOT / "src" / "pubblici", OUT, dirs_exist_ok=True)
-    (OUT / "index.html").write_text(home(sito), "utf-8")
-    if sito.get("declaratoria"):
-        (OUT / "declaratoria").mkdir()
-        (OUT / "declaratoria" / "index.html").write_text(pagina_declaratoria(sito), "utf-8")
-    (OUT / "iscrizione").mkdir()
-    (OUT / "iscrizione" / "index.html").write_text(pagina_iscrizione(sito), "utf-8")
+    global LINGUA, LP
+    en = json.loads((ROOT / "data" / "sito.en.json").read_text("utf-8"))
+    for LINGUA, dati in (("it", sito), ("en", unisci(sito, en))):
+        LP = "en/" if LINGUA == "en" else ""
+        cartella = OUT / LP if LP else OUT
+        cartella.mkdir(exist_ok=True)
+        (cartella / "index.html").write_text(home(dati), "utf-8")
+        if dati.get("declaratoria"):
+            (cartella / "declaratoria").mkdir()
+            (cartella / "declaratoria" / "index.html").write_text(pagina_declaratoria(dati), "utf-8")
+        (cartella / "iscrizione").mkdir()
+        (cartella / "iscrizione" / "index.html").write_text(pagina_iscrizione(dati), "utf-8")
     print(f"Sito generato: {len(sito.get('relatori', []))} relatori in elenco.")
 
 

@@ -47,7 +47,9 @@ a:hover { color: var(--viola-scuro); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Testata */
-.testata { border-bottom: 1px solid var(--linea); }
+/* Testata sempre in alto mentre si scorre */
+html { scroll-padding-top: 88px; }
+.testata { position: sticky; top: 0; z-index: 50; background: var(--carta); border-bottom: 1px solid var(--linea); }
 .testata .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 14px; padding-bottom: 14px; }
 .marchio { display: flex; align-items: center; gap: 16px; color: var(--inchiostro); text-decoration: none; min-height: 44px; }
 .marchio:hover { color: var(--inchiostro); }
@@ -56,8 +58,12 @@ a:hover { color: var(--viola-scuro); }
 .menu { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .menu a { color: var(--inchiostro); text-decoration: none; padding: 12px 0; }
 .menu a:hover { color: var(--viola); }
-.menu a.ig { color: var(--viola); display: inline-flex; align-items: center; }
-.menu a.ig .icona { width: 22px; height: 22px; }
+/* Selettore di lingua ITA / ENG */
+.lingue { display: inline-flex; align-items: center; gap: 6px; padding: 12px 0; }
+.lingue a { padding: 0 !important; color: var(--grigio); }
+.lingue a:hover { color: var(--viola); }
+.lingue .lingua-attiva { color: var(--viola); box-shadow: inset 0 -3px 0 var(--lime); }
+.lingue-sep { color: var(--linea); font-weight: 400; }
 
 /* Apertura: la croce (barra viola verticale + barra lime orizzontale), animata allo scorrimento */
 .apertura { position: relative; overflow: hidden; overflow: clip; min-height: calc(100svh - 73px); display: flex;
@@ -121,7 +127,13 @@ a:hover { color: var(--viola-scuro); }
   .logo-polimi { width: 92px; height: 36px; font-size: 9px; }
   .marchio { gap: 12px; }
   .marchio .serif { font-size: 19px; }
-  .menu { gap: 0 20px; font-size: 13px; }
+  .menu { gap: 0 20px; font-size: 13px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; margin-right: -20px; padding-right: 20px; }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu > * { flex: none; }
+  /* su telefono ITA / ENG in alto a destra, sulla riga del titolo (il menu sotto scorre di lato) */
+  .testata .wrap { position: relative; }
+  .lingue { position: absolute; top: 10px; right: 20px; min-height: 44px; padding: 0; }
+  html { scroll-padding-top: 112px; }
 }
 @media (prefers-reduced-motion: reduce) { .scorri span { transition: none; } }
 

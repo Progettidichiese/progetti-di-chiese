@@ -8,6 +8,13 @@ Dal 15/12/2026 NIENTE più svelamento settimanale dei relatori: elenco semplice 
 Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 
 ## Come funziona
+- SITO BILINGUE (dal 15/12/2026): italiano nella radice, inglese in `en/` (stesse pagine). Selettore "ITA / ENG" nel menu
+  (al posto dell'icona Instagram; su telefono in alto a destra accanto al titolo) che porta alla stessa pagina nell'altra lingua.
+  Testi inglesi del convegno: `data/sito.en.json` (solo le chiavi che cambiano, unite sopra sito.json). Testi fissi dell'interfaccia:
+  dizionario `EN` in build.py, funzione `t()`. Titolo inglese voluto dagli organizzatori: "Designing Churches" (NON traduzione letterale);
+  sottotitolo "Architectures Experiences Perspectives". Traduzione fatta a mano, non automatica: OGNI modifica ai testi italiani
+  va riportata anche in sito.en.json (altrimenti in inglese resta il testo vecchio o quello italiano).
+- Testata (menu) sempre in alto mentre si scorre (position: sticky); su telefono il menu è una riga sola che scorre di lato.
 - `build.py` (Python, solo libreria standard) genera il sito statico in `_site/` da `data/sito.json` e `src/`.
 - Relatori: `data/sito.json` → `relatori` [{nome, affiliazione}], resi come elenco come i comitati (niente foto né pagine personali).
   Lista vuota → "L’elenco dei relatori sarà pubblicato prossimamente."

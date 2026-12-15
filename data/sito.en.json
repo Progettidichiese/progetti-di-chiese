@@ -1,0 +1,53 @@
+{
+  "_nota": "Versione inglese del sito (pagine in /en/). Contiene SOLO i testi che cambiano rispetto a sito.json: tutto il resto (nomi, link, coordinate, relatori…) viene preso da sito.json. Titolo inglese scelto dagli organizzatori: Designing Churches; sottotitolo: Architectures Experiences Perspectives.",
+  "titolo": "Designing Churches",
+  "titolo_righe": ["Designing", "Churches"],
+  "sottotitolo": "Architectures Experiences Perspectives",
+  "date": "18–19 March 2027",
+  "tipo": [
+    "International conference",
+    "Study days"
+  ],
+  "presentazione": "The international conference and study days offer a reflection on the contemporary architecture of churches and parish complexes, placing the built work at the centre. The accounts of the architects and interdisciplinary contributions form the core of an initiative aimed at furthering the debate on the design and construction of places of worship, as primary expressions of an architecture of time, listening and community.",
+  "iscrizione": {
+    "avviso_chiusa": "The registration portal will be available soon.",
+    "introduzione": "Admission to the conference is free, subject to seat availability. Registration is recommended to reserve your seat in the lecture hall."
+  },
+  "luogo": {
+    "edificio": "Building 3, ground floor",
+    "indirizzo": "Piazza Leonardo da Vinci 32, 20133 Milan",
+    "metro": "Metro M2 (green line), Piola stop: take the left-hand exit, walk along via D’Ovidio to via Spinoza, then cross via Bonardi to piazza Leonardo da Vinci."
+  },
+  "declaratoria": [
+    "The conference *Designing Churches. Architectures, Experiences, Perspectives* is dedicated to the architecture of places of worship, with particular reference to contemporary churches and parish complexes in Italy and across Europe.",
+    "Throughout history, church design has been a privileged field of architectural research and experimentation, giving rise to works of outstanding quality. Yet the most recent production has mainly been presented through specialist channels, and has only partly been the subject of critical debate within university research. The conference aims to offer an opportunity for reflection, open to scholars, architects, students and professionals, on the directions of contemporary design and on the role that places of worship continue to play in the transformation of cities and communities. The initiative is part of the ongoing work that the scientific directors carry out on contemporary religious architecture through conferences, research, teaching and scientific publications, fostering dialogue with design and cultural experiences developed in different European contexts. The conference is organised in three interdisciplinary thematic sessions devoted to church architecture and closes with a round table on the prospects of the relationship between space, rite and community.",
+    "Each session features talks by four internationally renowned architecture practices that have designed and built significant buildings for worship, alongside interdisciplinary contributions that relate sacred architecture to cinema, art and photography. By involving some of the most authoritative figures in European design, the conference seeks to help renew the debate on the design of contemporary places of worship and to strengthen an international research network."
+  ],
+  "programma": {
+    "giorni": [
+      {
+        "giorno": "Day 1",
+        "data": "18 March",
+        "voci": [
+          {"ora": "14.15", "testo": "Registration", "tipo": "voce"},
+          {"ora": "14.30", "testo": "Institutional greetings", "tipo": "voce"},
+          {"ora": "15.00", "testo": "Opening", "tipo": "voce"},
+          {"ora": "15.15–18.30", "testo": "Session I", "tipo": "sessione"}
+        ]
+      },
+      {
+        "giorno": "Day 2",
+        "data": "19 March",
+        "voci": [
+          {"ora": "10.00", "testo": "Opening", "tipo": "voce"},
+          {"ora": "10.15–13.00", "testo": "Session II", "tipo": "sessione"},
+          {"ora": "13.00–14.30", "testo": "Lunch break", "tipo": "pausa"},
+          {"ora": "14.30–17.00", "testo": "Session III", "tipo": "sessione"},
+          {"ora": "17.00–17.30", "testo": "Break", "tipo": "pausa"},
+          {"ora": "17.30–18.30", "testo": "Round table", "tipo": "sessione"}
+        ]
+      }
+    ],
+    "nota": "The full programme will be published soon."
+  }
+}
