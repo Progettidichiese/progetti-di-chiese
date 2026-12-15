@@ -83,6 +83,8 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   `itc-bodoni-seventytwo-pro` 400/700: titoli, date, nomi (ovunque `--serif`/`--titolo`).
   `sets-grotesk-l` 100/400/700 (solo normale, niente corsivo): TUTTO il resto (`--geo` testi e `--grot` menu/etichette), dal 15/12/2026,
   al posto di ITC Avant Garde e Neue Haas Grotesk (ancora nel kit ma non usati, come libre-bodoni e bodoni-std).
+  Spaziatura Bodoni (15/12/2026): niente letter-spacing negativi; blocco in fondo a style.css allarga lettere (+0.012em,
+  titoli di sezione +0.02em, titolo d'apertura +0.01em) e spazi tra parole, perché il Bodoni 72 Bold faceva toccare le lettere.
   Titolo "Progetti di chiese": confermato da InDesign Bodoni 72 Bold, 87/92 pt → line-height 1.08 (1.12 su telefono)
   con Bodoni 72; nell'anteprima (font sostitutivo, ascendenti più alti) 1.2 per non far toccare g e h.
   Fallback: sostituti OFL ospitati in src/pubblici/fonts (Bodoni Moda; Inter Tight per Sets Grotesk; Questrial non più usato), usati anche nell'anteprima su Claude

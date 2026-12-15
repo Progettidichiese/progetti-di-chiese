@@ -54,7 +54,7 @@ html { scroll-padding-top: 88px; }
 .marchio { display: flex; align-items: center; gap: 16px; color: var(--inchiostro); text-decoration: none; min-height: 44px; }
 .marchio:hover { color: var(--inchiostro); }
 .logo-polimi { display: flex; align-items: center; justify-content: center; width: 120px; height: 44px; border: 1px dashed #9A948A; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grigio); }
-.marchio .serif { font-weight: 900; font-size: 24px; letter-spacing: -0.01em; }
+.marchio .serif { font-weight: 900; font-size: 24px; }
 .menu { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .menu a { color: var(--inchiostro); text-decoration: none; padding: 12px 0; }
 .menu a:hover { color: var(--viola); }
@@ -80,7 +80,7 @@ html { scroll-padding-top: 88px; }
 .luogo { margin-top: 8px !important; font-size: clamp(16px, 1.4vw, 19px); }
 .luogo strong { font-weight: 500; letter-spacing: -0.004em; }   /* come in locandina: Sets Grotesk L Medium */
 .apertura h1 { margin: clamp(28px, 6vh, 64px) 0 0; font-family: var(--titolo); font-weight: 700;
-  font-size: clamp(60px, 12vw, 196px); line-height: 1.08; letter-spacing: 0; }
+  font-size: clamp(60px, 12vw, 196px); line-height: 1.08; }
 .barra-o { height: var(--barra); background: var(--lime); margin-top: clamp(18px, 3.5vh, 36px);
   margin-left: calc(-1 * var(--rientro)); width: calc(100% + var(--rientro)); will-change: transform; }
 .sottotitolo { margin-top: clamp(18px, 3vh, 30px) !important; font-family: var(--serif); font-weight: 700; font-size: clamp(22px, 2.4vw, 36px); line-height: 1.2; }
@@ -140,7 +140,7 @@ html { scroll-padding-top: 88px; }
 /* Sezioni */
 .sezione { padding-bottom: 120px; }
 .sezione-testa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; border-top: 2px solid var(--inchiostro); padding-top: 20px; margin-bottom: 40px; }
-.sezione-testa h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(38px, 5vw, 52px); letter-spacing: -0.02em; }
+.sezione-testa h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(38px, 5vw, 52px); }
 .sezione-testa p { margin: 0; font-family: var(--geo); font-size: 16px; }
 
 /* Griglia relatori */
@@ -253,7 +253,7 @@ html { scroll-padding-top: 88px; }
 /* Pagina Iscrizione */
 .pagina-testa { margin: 32px 0 64px; }
 .pagina-testa .etichetta { color: var(--viola); margin: 0; }
-.pagina-testa h1 { margin: 16px 0 0; font-family: var(--serif); font-weight: 900; font-size: clamp(56px, 9vw, 128px); line-height: 1.1; letter-spacing: -0.01em; }
+.pagina-testa h1 { margin: 16px 0 0; font-family: var(--serif); font-weight: 900; font-size: clamp(56px, 9vw, 128px); line-height: 1.1; }
 .barra-o-pagina { height: var(--barra); background: var(--lime); width: min(70%, 720px); margin: 20px 0 24px; }
 .pagina-testa .geo { margin: 0; font-size: clamp(18px, 1.6vw, 21px); max-width: 60ch; }
 .iscrizioni { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
@@ -317,7 +317,7 @@ html { scroll-padding-top: 88px; }
 .profilo .filo { height: 14px; }
 .profilo-testo { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .profilo-testo .etichetta { font-size: 14px; letter-spacing: 0.12em; color: var(--viola); }
-.profilo-testo h1 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 5.4vw, 84px); line-height: 1.06; letter-spacing: -0.01em; }
+.profilo-testo h1 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 5.4vw, 84px); line-height: 1.06; }
 .qualifica { margin: 0; font-size: 20px; font-weight: 600; }
 .bio { margin: 0; font-family: var(--geo); font-size: 19px; line-height: 1.6; max-width: 640px; }
 .intervento { border-top: 1px solid var(--linea); padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
@@ -403,3 +403,11 @@ html { scroll-padding-top: 88px; }
 .contatti a.contatto .icona { width: 26px; height: 26px; color: var(--viola); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
 .contatti a.contatto:hover .icona, .contatti a.contatto:focus-visible .icona { transform: rotate(-8deg) scale(1.12); }
 @media (prefers-reduced-motion: reduce) { .contatti a.contatto .icona { transition: none; } .contatti a.contatto:hover .icona { transform: none; } }
+
+/* Bodoni: spaziatura generale (15/12/2026). Il Bodoni 72 Bold è molto stretto di suo: le lettere si toccavano
+   e lo spazio tra le parole era quasi nullo. Si allarga un po' tutto, di più nei titoli grandi. */
+:root { font-kerning: normal; }
+.serif, .nomi li, .nomi .nome, .sottotitolo, .apertura h1, .sezione-testa h2, .pagina-testa h1, .profilo-testo h1
+  { letter-spacing: 0.012em; word-spacing: 0.1em; }
+.apertura h1 { letter-spacing: 0.01em; word-spacing: 0.04em; }
+.sezione-testa h2, .pagina-testa h1 { letter-spacing: 0.02em; word-spacing: 0.12em; }
