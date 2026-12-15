@@ -152,12 +152,39 @@
       "affiliazione": "Henning Larsen"
     },
     {
+      "nome": "Elisa Boeri"
+    },
+    {
+      "nome": "Umberto Bordoni"
+    },
+    {
+      "nome": "Luca Bressan"
+    },
+    {
+      "nome": "Filippo Bricolo"
+    },
+    {
       "nome": "Andrea Dall’Asta",
       "affiliazione": "Arte sacra e architettura"
     },
     {
+      "nome": "Jesús Donaire García de Mora"
+    },
+    {
+      "nome": "Emilio Faroldi"
+    },
+    {
+      "nome": "Davide Fusari"
+    },
+    {
       "nome": "Marco Introini",
       "affiliazione": "Fotografia e architettura sacra"
+    },
+    {
+      "nome": "Francesca Leto"
+    },
+    {
+      "nome": "Andrea Longhi"
     },
     {
       "nome": "Sara Martin",
@@ -166,6 +193,9 @@
     {
       "nome": "Pedro Matos Gameiro",
       "affiliazione": "Matos Gameiro arquitectos"
+    },
+    {
+      "nome": "Marco Ruffini"
     },
     {
       "nome": "Benedikt Schulz",
@@ -203,5 +233,6 @@
       "nome": "Cino Zucchi",
       "affiliazione": "CZA Cino Zucchi Architetti"
     }
-  ]
+  ],
+  "mostra_affiliazioni": false
 }

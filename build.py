@@ -130,12 +130,12 @@ def scheda_organizzatore(o, base):
 </li>"""
 
 
-def elenco_relatori(relatori):
+def elenco_relatori(relatori, con_affiliazione=True):
     if not relatori:
         return '<p class="in-arrivo">L’elenco dei relatori sarà pubblicato prossimamente.</p>'
     voci = "".join(
         f'<li><span class="nome">{e(r.get("nome"))}</span>'
-        + (f'<span class="affiliazione">{e(r["affiliazione"])}</span>' if r.get("affiliazione") else "")
+        + (f'<span class="affiliazione">{e(r["affiliazione"])}</span>' if con_affiliazione and r.get("affiliazione") else "")
         + "</li>" for r in relatori)
     return f'<ul class="nomi con-affiliazione">{voci}</ul>'
 
@@ -273,7 +273,7 @@ def home(sito):
 </section>
 <section class="wrap sezione" id="relatori">
 <div class="sezione-testa"><h2>Relatori</h2></div>
-{elenco_relatori(sito.get("relatori", []))}
+{elenco_relatori(sito.get("relatori", []), sito.get("mostra_affiliazioni", True))}
 </section>
 <section class="wrap sezione" id="programma">
 <div class="sezione-testa"><h2>Programma</h2></div>

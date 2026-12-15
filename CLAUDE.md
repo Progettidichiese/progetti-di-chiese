@@ -11,9 +11,11 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 - `build.py` (Python, solo libreria standard) genera il sito statico in `_site/` da `data/sito.json` e `src/`.
 - Relatori: `data/sito.json` → `relatori` [{nome, affiliazione}], resi come elenco come i comitati (niente foto né pagine personali).
   Lista vuota → "L’elenco dei relatori sarà pubblicato prossimamente."
-  Fonte: Word "2027_CONVEGNO_Progetti_di_chiese_programma" (DRAFT 03.12): relatori delle tre sessioni, in ordine alfabetico per cognome;
-  per Dall’Asta, Introini e Martin (contributi interdisciplinari) al posto dello studio c'è il tema dell'intervento.
-  Esclusi saluti istituzionali, moderatori e tavola rotonda. Studio di Felipe Assadi (non indicato nel Word) = Felipe Assadi Arquitectos, verificato.
+  Fonte: Word "2027_CONVEGNO_Progetti_di_chiese_programma" (DRAFT 03.12). Macrocategoria unica "Relatori" (26 nomi), in ordine
+  alfabetico per cognome: relatori delle tre sessioni + moderatori (Longhi, Donaire García de Mora, Fusari, Faroldi) + tavola rotonda
+  (Boeri, Bordoni, Bressan, Bricolo, Leto, Ruffini). Esclusi saluti istituzionali e chi solo "introduce" (Daprà).
+  Affiliazioni nascoste per ora: `mostra_affiliazioni: false` (restano salvate nel campo `affiliazione` per i relatori delle sessioni;
+  per Dall’Asta, Introini, Martin c'è il tema dell'intervento; Felipe Assadi Arquitectos verificato).
   Animazione: su computer il nome si ingrandisce al passaggio del mouse; su telefono (≤700 px) effetto "ruota" tipo sveglia iPhone
   (nome al centro dello schermo più grande, gli altri ruotati e sfumati); disattivati con riduci movimento.
   La ruota è in CSS con `animation-timeline: view()` (fluida, fuori dal thread principale; Chrome/Android, Safari 26+);
@@ -69,6 +71,5 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   Neue Haas da fonnts.com) non hanno licenza web.
 
 ## Da fare
-- Nomi e affiliazioni dei relatori (ora segnaposto in `data/sito.json`).
 - Dominio proprio: file `CNAME` nella radice + DNS presso il registrar + aggiornare `url_sito`.
 - Programma completo (ora solo di massima), email, account Instagram (`data/sito.json`).
