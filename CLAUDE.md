@@ -23,12 +23,6 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   (perspective() nel transform), non sul contenitore, per non sfalsare i nomi rispetto alla fascia.
   La ruota è in CSS con `animation-timeline: view()` (fluida, fuori dal thread principale; Chrome/Android, Safari 26+);
   lo script in fondo alla home fa da riserva solo se il browser non la supporta (posizioni misurate una volta, niente letture di layout allo scorrimento).
-- Galassia dei relatori sotto l'elenco (solo computer: ≥900 px e mouse; nascosta su telefono/tablet; decorativa, aria-hidden):
-  canvas animato in `src/pubblici/galassia.js`. Nomi su 6 anelli inclinati (vista di tre quarti, vicino = in basso e più grande),
-  icona di chiesa a linee al posto del pianeta, scia viola. A turno, in ordine alfabetico, un relatore va al centro (1,8 s),
-  resta 2 s con fascia malva dietro il nome, torna in orbita (1,8 s). Al centro: edificio del Politecnico a linee + barra lime +
-  "AULA DE DONATO" (gli organizzatori hanno chiesto l'Edificio 1; l'aula è in realtà nell'Edificio 3: segnalato).
-  Si ferma fuori schermo e a scheda nascosta; con riduci movimento resta un fotogramma fisso.
 - Testi fissi del convegno (titolo, date, organizzatori con bio, luogo e indicazioni, contatti, Instagram): `data/sito.json`.
   Foto degli organizzatori (non riservate): `src/pubblici/organizzatori/<file>` + campo `foto`.
 - Ordine della home: apertura · presentazione (testo + Declaratoria) · Organizzatori (responsabili scientifici con foto, poi Comitato scientifico e Comitato organizzativo come elenchi di soli nomi) · Relatori (nome + affiliazione) · Programma · Come arrivare · piede.
@@ -58,6 +52,7 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   generato con `ANTEPRIMA=1 python3 build.py` (link espliciti a index.html) e ripubblicato a ogni modifica.
 
 ## Storico
+- Galassia animata dei relatori (canvas, solo computer) aggiunta e tolta il 15/12/2026 su richiesta: recuperabile dal commit 92f9dae (`src/pubblici/galassia.js`).
 - Fino al 15/12/2026 il sito svelava un relatore a settimana (pagine personali, dati cifrati con coppia di chiavi,
   pubblicazione giornaliera). Tutto rimosso su richiesta. Il secret GitHub `CHIAVE_PRIVATA_DATI` non serve più.
 
