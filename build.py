@@ -224,6 +224,17 @@ def elenco_relatori(relatori, con_affiliazione=True):
     return f'<div class="ruota-contenitore"><div class="fascia-ruota" aria-hidden="true"></div><ul class="nomi con-affiliazione">{voci}</ul></div>'
 
 
+def galassia_html(relatori, con_affiliazione, base):
+    """Galassia animata dei relatori: solo computer (nascosta su telefono e tablet), decorativa."""
+    if not relatori:
+        return ""
+    dati = json.dumps([{"n": r["nome"], "a": (r.get("affiliazione") or "") if con_affiliazione else ""} for r in relatori],
+                      ensure_ascii=False)
+    return (f'<div class="galassia-contenitore" aria-hidden="true">'
+            f'<canvas class="galassia" data-relatori="{e(dati)}"></canvas></div>'
+            f'<script src="{base}galassia.js" defer></script>')
+
+
 def elenco_nomi(titolo, nomi):
     if not nomi:
         return ""
@@ -381,6 +392,7 @@ def home(sito):
 <section class="wrap sezione" id="relatori">
 <div class="sezione-testa"><h2>{t('Relatori')}</h2></div>
 {elenco_relatori(sito.get("relatori", []), sito.get("mostra_affiliazioni", True))}
+{galassia_html(sito.get("relatori", []), sito.get("mostra_affiliazioni", True), base)}
 </section>
 <section class="wrap sezione" id="programma">
 <div class="sezione-testa"><h2>{t('Programma')}</h2></div>

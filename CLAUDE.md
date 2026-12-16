@@ -30,6 +30,13 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   (perspective() nel transform), non sul contenitore, per non sfalsare i nomi rispetto alla fascia.
   La ruota è in CSS con `animation-timeline: view()` (fluida, fuori dal thread principale; Chrome/Android, Safari 26+);
   lo script in fondo alla home fa da riserva solo se il browser non la supporta (posizioni misurate una volta, niente letture di layout allo scorrimento).
+- Galassia dei relatori sotto l'elenco (solo computer: ≥900 px e mouse; nascosta su telefono/tablet; decorativa, aria-hidden):
+  canvas in `src/pubblici/galassia.js`, dati in `data-relatori` (nome + affiliazione se mostra_affiliazioni). Nomi su 6 anelli
+  inclinati con chiesetta a linee e scia viola; polvere di stelle viola/malva/lime; la galassia si inclina seguendo il mouse e il nome
+  sotto il mouse si accende (lime + affiliazione). A turno, nell'ordine dell'elenco, un relatore vola al centro su una curva con scia
+  lime, resta 2,2 s su fascia malva con affiliazione e filo lime, poi torna; onda lime dal centro all'arrivo. Al centro: edificio
+  del Politecnico a linee con croce viola/lime, anello tratteggiato, barra lime, "AULA DE DONATO" (l'aula è nell'Edificio 3).
+  Si ferma fuori schermo e a scheda nascosta; con riduci movimento resta un fotogramma fisso.
 - Testi fissi del convegno (titolo, date, organizzatori con bio, luogo e indicazioni, contatti, Instagram): `data/sito.json`.
   Foto degli organizzatori (non riservate): `src/pubblici/organizzatori/<file>` + campo `foto` (quadrate 900 px). Ruolo di tutti e tre: "Politecnico di Milano, Dipartimento ABC" (EN "ABC Department"; in sito.en.json le liste di oggetti della stessa lunghezza si uniscono voce per voce). Inserite 15/12/2026: Faroldi, Vettori, Daprà (sfondo originale, solo in bianco e nero). Mostrate sempre in bianco e nero (filtro CSS grayscale, i file restano originali).
 - Ordine della home: apertura · presentazione (testo + Declaratoria) · Organizzatori (responsabili scientifici con foto, poi Comitato scientifico e Comitato organizzativo come elenchi di soli nomi) · Relatori (nome + affiliazione) · Programma · Come arrivare · Contatti (`#contatti`, voce di menu "Contatti" al posto di "Info") · piede.
@@ -62,7 +69,7 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   generato con `ANTEPRIMA=1 python3 build.py` (link espliciti a index.html) e ripubblicato a ogni modifica.
 
 ## Storico
-- Galassia animata dei relatori (canvas, solo computer) aggiunta e tolta il 15/12/2026 su richiesta: recuperabile dal commit 92f9dae (`src/pubblici/galassia.js`).
+- Galassia animata dei relatori: aggiunta e tolta il 15/12/2026, RIMESSA il 16/12/2026 in versione più ricca (vedi "Come funziona").
 - Fino al 15/12/2026 il sito svelava un relatore a settimana (pagine personali, dati cifrati con coppia di chiavi,
   pubblicazione giornaliera). Tutto rimosso su richiesta. Il secret GitHub `CHIAVE_PRIVATA_DATI` non serve più.
 

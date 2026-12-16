@@ -414,3 +414,10 @@ html { scroll-padding-top: 88px; }
 
 /* Affiliazioni dei relatori: Sets Grotesk con spaziatura normale (non ereditano quella del Bodoni) */
 .nomi .affiliazione { letter-spacing: 0; word-spacing: normal; }
+
+/* Galassia dei relatori (solo computer: schermo largo e mouse) */
+.galassia-contenitore { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .galassia-contenitore { display: block; margin-top: 64px; }
+  .galassia { display: block; width: 100%; height: 640px; }
+}
