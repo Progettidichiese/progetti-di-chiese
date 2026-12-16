@@ -392,7 +392,6 @@ def home(sito):
 <section class="wrap sezione" id="relatori">
 <div class="sezione-testa"><h2>{t('Relatori')}</h2></div>
 {elenco_relatori(sito.get("relatori", []), sito.get("mostra_affiliazioni", True))}
-{galassia_html(sito.get("relatori", []), sito.get("mostra_affiliazioni", True), base)}
 </section>
 <section class="wrap sezione" id="programma">
 <div class="sezione-testa"><h2>{t('Programma')}</h2></div>
