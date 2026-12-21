@@ -99,13 +99,16 @@
   },
   "organizzatori": [
     {
-      "ruolo": "Politecnico di Milano, ABC Department"
+      "ruolo": "Politecnico di Milano, ABC Department",
+      "bio": "Architect and PhD, she is a researcher at the Department of Architecture, Built Environment and Construction Engineering (DABC) of the Politecnico di Milano, where she teaches technological design at the School of Architecture, Urban Planning and Construction Engineering (AUIC). Her research focuses on processes, methods and tools for the knowledge, enhancement and regeneration of the built environment. Her studies concern collective heritage and strategies for the transformation and reuse of structures, infrastructures and community spaces, with particular attention to urban regeneration processes. She also explores the design, adaptation and transformation of churches and places of worship through research and teaching, participation in conferences and publications."
     },
     {
-      "ruolo": "Politecnico di Milano, ABC Department"
+      "ruolo": "Politecnico di Milano, ABC Department",
+      "bio": "Architect, PhD and full professor, he is Vice-Rector and Deputy Rector for the development and enhancement of the university's spaces at the Politecnico di Milano. He teaches at the School of Architecture, Urban Planning and Construction Engineering (AUIC) and is Director of the Master in Sport Design and Management at the same university. Formerly Vice-Rector of the Mantua campus of the Politecnico di Milano, he is a professor and academician of the IAA, International Academy of Architecture, and a member of the Scientific Committee of CSAC, the Study Centre and Archive of Communication of the University of Parma. He has designed and built architecture in Italy and abroad, some of which has been published in leading journals. He is the author of numerous essays and monographs on public space, architectural education, sacred space and sport, and on the theory and criticism of architecture, with particular reference to the relationship between the conception, design and construction of architecture."
     },
     {
-      "ruolo": "Politecnico di Milano, ABC Department"
+      "ruolo": "Politecnico di Milano, ABC Department",
+      "bio": "Architect and PhD, she is an associate professor at the Politecnico di Milano, where she teaches at the School of Architecture, Urban Planning and Construction Engineering (AUIC), with a particular focus on technology-driven design. She is engaged in research and design devoted to the study of structures and infrastructures linked to new forms of work, well-being and sport. In this field she has taken part in conferences, seminars and workshops, also contributing to their organisation, and is the author of numerous studies and publications. She practises architectural and technological design at the urban, architectural and constructional scales. She has designed, and coordinated the design and construction of, public and private buildings for offices, leisure, worship and production in Italy and abroad. Her work has received awards and recognition and has been documented in national and international publications."
     }
   ],
   "relatori": [

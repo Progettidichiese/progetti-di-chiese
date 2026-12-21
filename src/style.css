@@ -421,3 +421,10 @@ html { scroll-padding-top: 88px; }
   .galassia-contenitore { display: block; margin-top: 64px; }
   .galassia { display: block; width: 100%; height: 640px; }
 }
+
+/* Biografie degli organizzatori: 5 righe e "Leggi tutto" */
+.bio-organizzatore.chiusa { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+.leggi-tutto { align-self: flex-start; margin-top: 4px; padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: var(--grot); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--viola);
+  text-decoration: underline; text-decoration-color: var(--malva); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.leggi-tutto:hover, .leggi-tutto:focus-visible { text-decoration-color: var(--lime); }

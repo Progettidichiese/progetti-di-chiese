@@ -55,6 +55,8 @@ EN = {
     "Apri in Google Maps": "Open in Google Maps",
     "Mappa": "Map",
     "Ritratto di": "Portrait of",
+    "Leggi tutto": "Read more",
+    "Chiudi": "Close",
     "[Foto]": "[Photo]",
     "[Ruolo, dipartimento]": "[Role, department]",
     "[Biografia breve, 4–6 righe.]": "[Short biography, 4–6 lines.]",
@@ -185,6 +187,23 @@ def _glifo_instagram():
 ICONA_IG = _glifo_instagram()
 
 
+# Biografie degli organizzatori: chiuse a poche righe con "Leggi tutto" (senza JavaScript restano intere)
+BIO_JS = """<script>
+document.querySelectorAll(".bio-organizzatore").forEach(function (p) {
+  var b = p.nextElementSibling;
+  if (!b || !b.classList.contains("leggi-tutto")) return;
+  p.classList.add("chiusa");
+  if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove("chiusa"); return; }
+  b.hidden = false;
+  b.addEventListener("click", function () {
+    var aperta = p.classList.toggle("chiusa") === false;
+    b.setAttribute("aria-expanded", aperta);
+    b.textContent = aperta ? b.dataset.chiudi : b.dataset.apri;
+  });
+});
+</script>"""
+
+
 def piede(sito):
     return f"""</main>
 <footer class="piede">
@@ -194,6 +213,7 @@ def piede(sito):
 </div>
 </footer>
 {ANIMA_JS}
+{BIO_JS}
 </body>
 </html>
 """
@@ -208,7 +228,8 @@ def scheda_organizzatore(o, base):
 <div class="organizzatore-testo">
 <span class="etichetta">{e(o.get('ruolo')) or t('[Ruolo, dipartimento]')}</span>
 <h3 class="serif">{e(o['nome'])}</h3>
-<p class="geo">{e(o.get('bio')) or t('[Biografia breve, 4–6 righe.]')}</p>
+<p class="geo bio-organizzatore">{e(o.get('bio')) or t('[Biografia breve, 4–6 righe.]')}</p>
+{f'<button type="button" class="leggi-tutto" aria-expanded="false" data-apri="{t("Leggi tutto")}" data-chiudi="{t("Chiudi")}" hidden>{t("Leggi tutto")}</button>' if o.get('bio') else ''}
 </div>
 </li>"""
 
