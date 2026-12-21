@@ -65,7 +65,7 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 - SITO LANCIATO su https://progettidichiese.it (dominio comprato su Aruba, intestato a Francesca Daprà, rinnovo automatico, scadenza 21/12/2027).
   `in_costruzione: false` (indicizzabile da Google), `url_sito: https://progettidichiese.it`, file `src/pubblici/CNAME`.
   DNS su Aruba: 4 record A @ → 185.199.108.153 / .109 / .110 / .111.153, CNAME www → progettidichiese.github.io (record mx, TXT, ftp, localhost, _domainconnect lasciati).
-  GitHub Impostazioni → Pagine → Dominio personalizzato = progettidichiese.it (verifica DNS riuscita 21/12; "Imponi HTTPS" da spuntare quando il certificato è pronto).
+  GitHub Impostazioni → Pagine → Dominio personalizzato = progettidichiese.it (verifica DNS riuscita 21/12; "Applica HTTPS" attivo dal 21/12).
   Il vecchio indirizzo progettidichiese.github.io/progetti-di-chiese rimanda al dominio.
   (Prima del lancio `in_costruzione: true` aggiungeva noindex e un robots.txt che bloccava i motori di ricerca.)
 - Anteprima privata per gli organizzatori: artifact claude.ai "Progetti di chiese — anteprima privata del sito",
