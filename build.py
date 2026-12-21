@@ -41,7 +41,7 @@ EN = {
     "Lingua": "Language",
     "Torna al sito": "Back to the website",
     "Declaratoria": "Statement",
-    "Declaratoria del convegno": "Statement of the conference",
+    "Declaratoria del convegno": "Conference statement",
     "Iscrizione al convegno": "Register for the conference",
     "Come iscriversi al convegno": "How to register for the conference",
     "Presentazione": "Introduction",
@@ -73,11 +73,11 @@ EN = {
     "Pubblico": "Public",
     "Partecipanti esterni": "External participants",
     "Chi partecipa senza richiedere crediti formativi si iscrive dalla sezione convegni del sito del Politecnico di Milano.":
-        "Participants not requesting CPD credits register through the conferences section of the Politecnico di Milano website.",
+        "Participants not seeking CPD credits should register via the conferences section of the Politecnico di Milano website.",
     "Iscriviti sul sito del Politecnico": "Register on the Politecnico website",
     "Studenti": "Students",
     "Nessuna iscrizione": "No registration",
-    "Per gli studenti non è necessario iscriversi: basta presentarsi in aula.": "Students do not need to register: simply come to the lecture hall.",
+    "Per gli studenti non è necessario iscriversi: basta presentarsi in aula.": "Students do not need to register: simply come to the lecture hall on the day.",
 }
 
 

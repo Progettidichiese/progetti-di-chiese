@@ -11,7 +11,7 @@
     "International conference",
     "Study days"
   ],
-  "presentazione": "The conference «Designing Churches. Architectures, Experiences, Perspectives», at the Politecnico di Milano, explores contemporary sacred architecture in Italy and Europe. The built works and the voices of their designers, together with contributions on art, photography and cinema, open a reflection on the relationship between space, rite and community, and on the future of places of worship. An open book, of which the conference aims to be a first, significant chapter.",
+  "presentazione": "The conference “Designing Churches. Architectures, Experiences, Perspectives”, held at the Politecnico di Milano, explores contemporary sacred architecture in Italy and across Europe. Built works and the voices of their designers, together with contributions on art, photography and cinema, invite reflection on the relationship between space, rite and community, and on the future of places of worship. An open book, of which the conference aims to be a first, significant chapter.",
   "iscrizione": {
     "avviso_chiusa": "The registration portal will be available soon.",
     "introduzione": "Admission to the conference is free, subject to seat availability. Registration is recommended to reserve your seat in the lecture hall."
@@ -19,15 +19,15 @@
   "luogo": {
     "edificio": "Building 3, ground floor",
     "indirizzo": "Piazza Leonardo da Vinci 32, 20133 Milan",
-    "metro": "Metro M2 (green line), Piola stop: take the left-hand exit, walk along via D’Ovidio to via Spinoza, then cross via Bonardi to piazza Leonardo da Vinci."
+    "metro": "Metro M2 (green line), Piola stop: take the left-hand exit and walk along Via D’Ovidio to Via Spinoza, then cross Via Bonardi to Piazza Leonardo da Vinci."
   },
   "declaratoria": [
     "The international conference *Designing Churches. Architectures, Experiences, Perspectives*, held at the Politecnico di Milano, is devoted to the design and construction of contemporary churches and parish complexes in Italy and across Europe.",
-    "Throughout history, the sacred building has been a privileged field of architectural, typological, semantic and constructional research and experimentation. In Europe, marked by processes of secularisation and by the layering of experiences and traditions, the closure of some buildings intended for worship coexists with the construction of new churches for communities that still ask for spaces in which to gather, celebrate and share. The initiative stems from the wish to bring these experiences back to the centre of the critical debate on architecture and its languages.",
-    "Sixty-three years after the promulgation of *Sacrosanctum Concilium*, which helped open a season of liturgical and architectural renewal, what legacy can we recognise in the churches of our time? What forms and languages does the architecture of these places take in the contemporary city?",
-    "The conference entrusts these questions to the built works and to the voices of their designers, witnesses of an original reflection on sacred space developed through the practice of design. The study days thus have both a documentary and an educational value.",
-    "The architects’ accounts are accompanied by interdisciplinary contributions that relate sacred architecture to art, photography and cinema. The closing round table gathers and compares the reflections that have emerged, questioning the meaning of the works in the relationship between space, language, rite and community.",
-    "The two days aim to offer scholars, designers, architecture students and professionals an open and lively opportunity for reflection, able to nourish the debate on the directions of the design and construction of churches and places of worship, as expressions of an architecture of time, of listening and of communities.",
+    "Throughout history, the sacred building has been a privileged field of architectural, typological, semantic and constructional research and experimentation. Across Europe, a continent shaped by secularisation and by layered experiences and traditions, the decommissioning of some buildings used for worship coexists with the construction of new churches for communities that continue to ask for spaces in which to gather, celebrate and share. The initiative stems from the desire to bring these experiences back to the centre of the critical debate on architecture and its languages.",
+    "Sixty-three years after the promulgation of *Sacrosanctum Concilium*, which helped usher in a period of liturgical and architectural renewal, what legacy can we recognise in the churches of our time? What forms and languages does the architecture of these places take on in the contemporary city?",
+    "The conference entrusts these questions to built works and to the voices of their designers, witnesses to an original reflection on sacred space developed through the practice of design. The study days thus take on both documentary and educational value.",
+    "The architects’ testimonies are accompanied by interdisciplinary contributions that place sacred architecture in dialogue with art, photography and cinema. The closing round table gathers and compares the reflections that have emerged, examining the meaning of the works in light of the relationship between space, language, rite and community.",
+    "The two days aim to offer scholars, designers, architecture students and professionals an open and dynamic forum for reflection, one capable of enriching the debate on the future directions of the design and construction of churches and places of worship, as expressions of an architecture of time, of listening and of communities.",
     "An open book, of which the conference *Designing Churches. Architectures, Experiences, Perspectives* aims to be a first, significant chapter."
   ],
   "programma": {
@@ -43,12 +43,12 @@
           },
           {
             "ora": "14.30",
-            "testo": "Institutional greetings",
+            "testo": "Welcome addresses",
             "tipo": "voce"
           },
           {
             "ora": "15.00",
-            "testo": "Opening",
+            "testo": "Opening of proceedings",
             "tipo": "voce"
           },
           {
@@ -64,7 +64,7 @@
         "voci": [
           {
             "ora": "10.00",
-            "testo": "Opening",
+            "testo": "Opening of proceedings",
             "tipo": "voce"
           },
           {
@@ -100,15 +100,15 @@
   "organizzatori": [
     {
       "ruolo": "Politecnico di Milano, ABC Department",
-      "bio": "Architect and PhD, she is a researcher at the Department of Architecture, Built Environment and Construction Engineering (DABC) of the Politecnico di Milano, where she teaches technological design at the School of Architecture Urban Planning Construction Engineering (AUIC). Her research focuses on processes, methods and tools for the knowledge, enhancement and regeneration of the built environment. Her studies concern collective heritage and strategies for the transformation and reuse of structures, infrastructures and community spaces, with particular attention to urban regeneration processes. She also explores the design, adaptation and transformation of churches and places of worship through research and teaching, participation in conferences and publications."
+      "bio": "An architect with a PhD, she is a researcher at the Department of Architecture, Built Environment and Construction Engineering (DABC) of the Politecnico di Milano, where she teaches in the field of technological design at the School of Architecture Urban Planning Construction Engineering (AUIC). Her research focuses on processes, methods and tools for the knowledge, enhancement and regeneration of the built environment. Her studies address collective heritage and strategies for the transformation and reuse of structures, infrastructures and community spaces, with particular attention to urban regeneration processes. She also investigates the design, adaptation and transformation of churches and places of worship through research and teaching, participation in conferences and publications."
     },
     {
       "ruolo": "Politecnico di Milano, ABC Department",
-      "bio": "Architect, PhD and full professor, he is Vice-Rector and Deputy Rector for the development and enhancement of the university's spaces at the Politecnico di Milano. He teaches at the School of Architecture Urban Planning Construction Engineering (AUIC) and is Director of the Master in Sport Design and Management at the same university. Formerly Vice-Rector of the Mantua campus of the Politecnico di Milano, he is a professor and academician of the IAA, International Academy of Architecture, and a member of the Scientific Committee of CSAC, the Study Centre and Archive of Communication of the University of Parma. He has designed and built architecture in Italy and abroad, some of which has been published in leading journals. He is the author of numerous essays and monographs on public space, architectural education, sacred space and sport, and on the theory and criticism of architecture, with particular reference to the relationship between the conception, design and construction of architecture."
+      "bio": "An architect with a PhD and a full professor, he is Deputy Rector and Vice Rector for the Development and Enhancement of University Spaces of the Politecnico di Milano. He teaches at the School of Architecture Urban Planning Construction Engineering (AUIC) and is Director of the Master in Sport Design and Management at the same university. Formerly Vice Rector of the Mantova Territorial Campus of the Politecnico di Milano, he is a Professor and Academician of the International Academy of Architecture (IAA) and a member of the Scientific Committee of CSAC – Centro Studi e Archivio della Comunicazione of the University of Parma. He has designed and built works in Italy and abroad, several of which have been published in leading architectural journals. He is the author of numerous essays and monographs on public space, the education of the architect, sacred space and sport, and on the theory and criticism of architecture, with particular reference to the relationship between the conception, design and construction of architecture."
     },
     {
       "ruolo": "Politecnico di Milano, ABC Department",
-      "bio": "Architect and PhD, she is an associate professor at the Politecnico di Milano, where she teaches at the School of Architecture Urban Planning Construction Engineering (AUIC), with a particular focus on technology-driven design. She is engaged in research and design devoted to the study of structures and infrastructures linked to new forms of work, well-being and sport. In this field she has taken part in conferences, seminars and workshops, also contributing to their organisation, and is the author of numerous studies and publications. She practises architectural and technological design at the urban, architectural and constructional scales. She has designed, and coordinated the design and construction of, public and private buildings for offices, leisure, worship and production in Italy and abroad. Her work has received awards and recognition and has been documented in national and international publications."
+      "bio": "An architect with a PhD, she is an associate professor at the Politecnico di Milano, where she teaches at the School of Architecture Urban Planning Construction Engineering (AUIC), with a particular focus on technology-driven design. Her research and design work addresses the structures and infrastructures associated with new ways of expressing work, well-being and sport. In this field she has taken part in conferences, seminars and workshops, also contributing to their organisation, and is the author of numerous studies and publications. She practises architectural and technological design across the urban, architectural and construction scales. She has designed, and coordinated the design and construction of, public and private buildings for office, leisure, religious and industrial use in Italy and abroad. Her work has received awards and recognition and has been documented in national and international publications."
     }
   ],
   "relatori": [
