@@ -268,6 +268,14 @@
     {
       "nome": "Cino Zucchi",
       "affiliazione": "CZA Cino Zucchi Architetti"
+    },
+    {
+      "nome": "Isabella Nova",
+      "affiliazione": "Politecnico di Milano"
+    },
+    {
+      "nome": "Andrea Campioli",
+      "affiliazione": "Politecnico di Milano"
     }
   ],
   "mostra_affiliazioni": true
