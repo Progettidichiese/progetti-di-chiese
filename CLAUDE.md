@@ -52,8 +52,11 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   i pulsanti "Indicazioni stradali" e "Apri in Google Maps" aprono Google Maps in un'altra scheda.
   Luogo verificato: Aula De Donato = Campus Leonardo, Edificio 3, piano terra, Piazza Leonardo da Vinci 32.
   Coordinate esatte dell aula (45.4776016, 9.2275393) e link Google Maps fornito dagli organizzatori in `data/sito.json` → `luogo`.
-- Anteprima dei link condivisi (Open Graph): immagini `src/pubblici/condivisione-sito.jpg` (italiano) e `condivisione-sito-en.jpg` (inglese), 1200×630, rifatte il 21/12/2026 con la grafica del sito (barra viola, barra lime, titolo Bodoni 72, data a destra, progettidichiese.it); la vecchia condivisione.jpg (ritaglio della locandina, con logo Polimi) è stata tolta. Nome del file NUOVO apposta: WhatsApp/Facebook tengono in memoria l'immagine per indirizzo; se si rifà, cambiare di nuovo nome.
-  Pagina di servizio NON collegata dal sito (noindex): https://progettidichiese.it/strumenti/immagini.html (`src/pubblici/strumenti/immagini.html`) disegna su canvas, con i caratteri VERI del kit Adobe (che funziona solo sul dominio), le immagini di anteprima IT/EN e il testo trasparente della GIF di lancio; l'utente apre la pagina e scarica i PNG, poi si montano qui (il sandbox non raggiunge typekit).
+- Anteprima dei link condivisi (Open Graph): `src/pubblici/condivisione-sito-2.jpg` (italiano) e `condivisione-sito-2-en.jpg` (inglese), 1200×630, con la grafica del sito (barra viola, barra lime, titolo Bodoni 72, data a destra, progettidichiese.it).
+  Rifatte il 21/12/2026 con i caratteri VERI: il testo è disegnato in Illustrator sul PC dell'utente (Sets Grotesk L attivo da Adobe Fonts + Bodoni 72) con lo script `strumenti/immagini-illustrator.jsx` (File → Script → Altro script; esporta PNG a 2400 px nella sua cartella + log dei caratteri usati). Data e "Politecnico di Milano" in Sets Grotesk L Medium come la locandina.
+  Nel sandbox Sets Grotesk NON c'è (kit Adobe bloccato): mai disegnare testi in Sets Grotesk qui con Inter spacciandolo per l'originale; o script Illustrator, o dirlo chiaramente.
+  Nome del file NUOVO a ogni rifacimento: WhatsApp/Facebook tengono in memoria l'immagine per indirizzo.
+  Script ExtendScript: scrivere i caratteri non ASCII come \uXXXX (Illustrator legge il file come Latin-1).
   Gli URL assoluti usano `url_sito` in `data/sito.json`: AGGIORNARLO al lancio con il dominio.
 - Icona: `src/pubblici/favicon.svg` (croce viola/lime) + favicon.ico, favicon-32.png, apple-touch-icon.png.
 - Stile: `src/style.css`. File statici extra (favicon, logo): `src/pubblici/` (copiati nella radice del sito).
