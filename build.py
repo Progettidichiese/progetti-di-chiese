@@ -256,13 +256,26 @@ def galassia_html(relatori, con_affiliazione, base):
             f'<script src="{base}galassia.js" defer></script>')
 
 
-def elenco_nomi(titolo, nomi):
+def elenco_nomi(titolo, nomi, affiliazioni=None):
+    """Elenco di nomi (comitati). Una voce può essere "Nome" oppure {nome, affiliazione}.
+    Se `affiliazioni` (nome -> affiliazione, presa dai relatori) è dato, ogni nome mostra anche l'affiliazione:
+    quella scritta nella voce, altrimenti quella del relatore con lo stesso nome."""
     if not nomi:
         return ""
-    voci = "".join(f"<li>{e(n)}</li>" for n in nomi)
-    return f"""<div class="comitato">
+    if affiliazioni is None:
+        voci = "".join(f"<li>{e(n if isinstance(n, str) else n.get('nome'))}</li>" for n in nomi)
+        return f"""<div class="comitato">
 <div class="sezione-testa"><h2>{e(titolo)}</h2></div>
 <ul class="nomi">{voci}</ul>
+</div>"""
+    voci = ""
+    for n in nomi:
+        nome = n if isinstance(n, str) else n.get("nome")
+        aff = (None if isinstance(n, str) else n.get("affiliazione")) or affiliazioni.get(nome) or ""
+        voci += f'<li><span class="nome">{e(nome)}</span><span class="affiliazione">{e(aff)}&nbsp;</span></li>'
+    return f"""<div class="comitato">
+<div class="sezione-testa"><h2>{e(titolo)}</h2></div>
+<ul class="nomi nomi-aff">{voci}</ul>
 </div>"""
 
 
@@ -444,7 +457,7 @@ def home(sito):
 <ul class="organizzatori">
 {organizzatori}
 </ul>
-{elenco_nomi(t("Comitato scientifico"), sito.get("comitato_scientifico", []))}
+{elenco_nomi(t("Comitato scientifico"), sito.get("comitato_scientifico", []), {r["nome"]: r.get("affiliazione") or "" for r in sito.get("relatori", [])})}
 {elenco_nomi(t("Comitato organizzativo"), sito.get("comitato_organizzativo", []))}
 </section>
 <section class="wrap sezione" id="relatori">

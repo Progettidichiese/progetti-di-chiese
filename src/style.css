@@ -449,3 +449,15 @@ html { scroll-padding-top: 88px; }
 @media (max-width: 700px) {
   .nomi.con-affiliazione .affiliazione { font-size: 14px; line-height: 1.2; white-space: normal; text-wrap: balance; overflow: visible; }
 }
+
+/* Comitato scientifico con affiliazioni (21/12/2026): stesso aspetto dell'elenco dei relatori (nome su una riga,
+   affiliazione sotto, caselle alte uguali, 3 colonne su computer), ma senza la "ruota" su telefono. */
+.nomi.nomi-aff { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.nomi.nomi-aff li { display: flex; flex-direction: column; gap: 4px; container-type: inline-size; }
+.nomi.nomi-aff .nome { white-space: nowrap; font-size: min(24px, 7.6cqi); }
+.nomi.nomi-aff .affiliazione { display: block; font-family: var(--geo); font-weight: 400; line-height: 1.4; color: var(--grigio);
+  font-size: min(15px, 3.7cqi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) {
+  .nomi.nomi-aff .nome { font-size: min(22.7px, 7.6cqi); }
+  .nomi.nomi-aff .affiliazione { font-size: 14px; line-height: 1.2; white-space: normal; text-wrap: balance; overflow: visible; }
+}

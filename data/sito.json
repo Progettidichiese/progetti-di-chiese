@@ -31,11 +31,17 @@
     }
   ],
   "comitato_scientifico": [
-    "Silvia Battaglia",
+    {
+      "nome": "Silvia Battaglia",
+      "affiliazione": "Politecnico di Milano"
+    },
     "Umberto Bordoni",
     "Elisa Boeri",
     "Luca Bressan",
-    "Francesca Daprà",
+    {
+      "nome": "Francesca Daprà",
+      "affiliazione": "Politecnico di Milano"
+    },
     "Jesús Donaire García de Mora",
     "Emilio Faroldi",
     "Davide Fusari",
@@ -205,7 +211,7 @@
     },
     {
       "nome": "Sara Martin",
-      "affiliazione": "Cinema e architettura sacra"
+      "affiliazione": "Università di Parma"
     },
     {
       "nome": "Pedro Matos Gameiro",
