@@ -228,7 +228,7 @@ def scheda_organizzatore(o, base):
 <div class="organizzatore-testo">
 <span class="etichetta">{e(o.get('ruolo')) or t('[Ruolo, dipartimento]')}</span>
 <h3 class="serif">{e(o['nome'])}</h3>
-<p class="geo bio-organizzatore">{e(o.get('bio')) or t('[Biografia breve, 4–6 righe.]')}</p>
+<p class="geo bio-organizzatore">{sillabato(e(o.get('bio'))) or t('[Biografia breve, 4–6 righe.]')}</p>
 {f'<button type="button" class="leggi-tutto" aria-expanded="false" data-apri="{t("Leggi tutto")}" data-chiudi="{t("Chiudi")}" hidden>{t("Leggi tutto")}</button>' if o.get('bio') else ''}
 </div>
 </li>"""
@@ -272,6 +272,43 @@ def pulsante(url, testo):
     return f'<span class="pulsante disattivo" aria-disabled="true">{e(testo)} · {t("link in arrivo")}</span>'
 
 
+# Sillabazione italiana: inserisce trattini "morbidi" (invisibili finché la parola non va a capo) nelle parole lunghe,
+# così i testi giustificati vanno a capo bene in tutti i browser (alcuni non sillabano l'italiano da soli).
+import re as _re
+_VOC = "aeiouàèéìíòóùúAEIOUÀÈÉÌÍÒÓÙÚ"
+_ATTACCO = ("bl", "br", "cl", "cr", "dr", "fl", "fr", "gl", "gr", "pl", "pr", "tr", "vr", "ch", "gh", "gn", "sc", "qu")
+
+
+def _sillaba(p):
+    if len(p) < 7 or not p.isalpha():
+        return p
+    l = p.lower(); tagli = []; i = 0; n = len(l)
+    while i < n and l[i] not in _VOC: i += 1
+    while i < n:
+        while i < n and l[i] in _VOC: i += 1          # gruppo di vocali (dittonghi: non si divide)
+        j = i
+        while j < n and l[j] not in _VOC: j += 1      # gruppo di consonanti
+        if j >= n: break
+        cons = l[i:j]
+        if len(cons) == 1: t = i
+        elif cons[0] == "s" or cons[-2:] in _ATTACCO and (len(cons) == 2 or cons[-3:-2] == "s"):
+            t = i if (cons[0] == "s" or len(cons) == 2) else j - 2
+            if cons[0] == "s" and len(cons) >= 2 and cons[0] == cons[1]: t = i + 1
+        elif len(cons) >= 2 and cons[0] == cons[1]: t = i + 1          # doppie: tet-to
+        elif len(cons) == 2: t = i + 1                                   # par-co
+        else: t = j - 2 if cons[-2:] in _ATTACCO else j - 1             # con-tra / sem-pre
+        if 2 <= t <= n - 3: tagli.append(t)
+        i = j
+    for t in reversed(tagli): p = p[:t] + "\u00ad" + p[t:]
+    return p
+
+
+def sillabato(testo):
+    """Testo già pronto per l'HTML → con trattini morbidi (solo per l'italiano)."""
+    if LINGUA != "it": return testo
+    return _re.sub(r"[A-Za-zÀ-ÿ]+", lambda m: _sillaba(m.group(0)), testo)
+
+
 def corsivo(t):
     """Testo con *corsivo* (es. titoli di opere) → HTML sicuro."""
     parti = e(t).split("*")
@@ -280,7 +317,7 @@ def corsivo(t):
 
 def pagina_declaratoria(sito):
     base = "../../" if LINGUA == "en" else "../"
-    paragrafi = "\n".join(f"<p>{corsivo(t)}</p>" for t in sito.get("declaratoria", []))
+    paragrafi = "\n".join(f"<p>{sillabato(corsivo(t))}</p>" for t in sito.get("declaratoria", []))
     return testa(sito, f"{t('Declaratoria')} — {sito['titolo']}", base, f"{t('Declaratoria del convegno')} {sito['titolo']}, {sito['date']}.", "declaratoria/") + f"""
 <div class="wrap sezione">
 <a class="indietro" href="{base}{LP}{IDX}">← {t('Torna al sito')}</a>
@@ -398,7 +435,7 @@ def home(sito):
 <section class="wrap presentazione" aria-label="{t('Il convegno')}">
 <div class="presentazione-testo">
 <h2 class="etichetta">{t('Il convegno')}</h2>
-<p>{e(sito['presentazione'])}</p>
+<p>{sillabato(e(sito['presentazione']))}</p>
 {f'<a class="link-declaratoria" href="{base}{LP}declaratoria/{IDX}">{t('Declaratoria')} <span aria-hidden="true">→</span></a>' if sito.get('declaratoria') else ''}
 </div>
 </section>
