@@ -33,7 +33,7 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 - Testi fissi del convegno (titolo, date, organizzatori con bio, luogo e indicazioni, contatti, Instagram): `data/sito.json`.
   Foto degli organizzatori (non riservate): `src/pubblici/organizzatori/<file>` + campo `foto` (quadrate 900 px). Ruolo di tutti e tre: "Politecnico di Milano, Dipartimento ABC" (EN "ABC Department"; in sito.en.json le liste di oggetti della stessa lunghezza si uniscono voce per voce). Inserite 15/12/2026: Faroldi, Vettori, Daprà (sfondo originale, solo in bianco e nero). Mostrate sempre in bianco e nero (filtro CSS grayscale, i file restano originali).
   Biografie (dal Word "progetti_di_chiese_BIO_EF-MPV-FD", 21/12/2026) in `organizzatori[].bio`, testo invariato; inglese tradotto in
-  sito.en.json. Nella scheda: chiuse a 5 righe + pulsante "Leggi tutto"/"Chiudi" (BIO_JS in build.py); senza JavaScript restano intere.
+  sito.en.json. Testo giustificato con sillabazione. Nella scheda: chiuse a 5 righe + pulsante "Leggi tutto"/"Chiudi" (BIO_JS in build.py); senza JavaScript restano intere.
 - Ordine della home: apertura · presentazione (testo + Declaratoria) · Organizzatori (responsabili scientifici con foto, poi Comitato scientifico e Comitato organizzativo come elenchi di soli nomi) · Relatori (nome + affiliazione) · Programma · Come arrivare · Contatti (`#contatti`, voce di menu "Contatti" al posto di "Info") · piede.
 - Piede sottile: a sinistra il titolo, a destra "Politecnico di Milano · 18–19 marzo 2027" (niente contatti né aula).
 - Niente logo del Politecnico nell'intestazione (decisione degli organizzatori).
