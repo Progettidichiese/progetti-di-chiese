@@ -48,12 +48,24 @@
     "Francesca Leto",
     "Andrea Longhi",
     "Marco Ruffini",
-    "Maria Pilar Vettori"
+    {
+      "nome": "Maria Pilar Vettori",
+      "affiliazione": "Politecnico di Milano"
+    }
   ],
   "comitato_organizzativo": [
-    "Andrea Dechamps",
-    "Camilla Giussani",
-    "Giorgio Sammarco"
+    {
+      "nome": "Andrea Dechamps",
+      "affiliazione": "Politecnico di Milano"
+    },
+    {
+      "nome": "Camilla Giussani",
+      "affiliazione": "Politecnico di Milano"
+    },
+    {
+      "nome": "Giorgio Sammarco",
+      "affiliazione": "Politecnico di Milano"
+    }
   ],
   "iscrizione": {
     "aperta": false,

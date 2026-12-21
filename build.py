@@ -339,9 +339,14 @@ def _sillaba(p):
     return p
 
 
+# Testi a bandiera senza sillabazione dal 21/12/2026: per tornare al giustificato con sillabazione rimettere True
+# (e text-align: justify; hyphens: auto in style.css)
+SILLABA = False
+
+
 def sillabato(testo):
     """Testo già pronto per l'HTML → con trattini morbidi (solo per l'italiano)."""
-    if LINGUA != "it": return testo
+    if not SILLABA or LINGUA != "it": return testo
     return _re.sub(r"[A-Za-zÀ-ÿ]+", lambda m: _sillaba(m.group(0)), testo)
 
 
@@ -481,7 +486,7 @@ def home(sito):
 {organizzatori}
 </ul>
 {elenco_nomi(t("Comitato scientifico"), sito.get("comitato_scientifico", []), {r["nome"]: r.get("affiliazione") or "" for r in sito.get("relatori", [])})}
-{elenco_nomi(t("Comitato organizzativo"), sito.get("comitato_organizzativo", []))}
+{elenco_nomi(t("Comitato organizzativo"), sito.get("comitato_organizzativo", []), {})}
 </section>
 <section class="wrap sezione" id="relatori">
 <div class="sezione-testa"><h2>{t('Relatori')}</h2></div>

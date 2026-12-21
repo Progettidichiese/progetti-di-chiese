@@ -104,7 +104,7 @@ html { scroll-padding-top: 88px; }
 /* Presentazione */
 .presentazione { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px clamp(40px, 6vw, 96px); padding-top: 40px; padding-bottom: 112px; align-items: start; }
 .presentazione-testo h2 { margin: 0 0 18px; color: var(--viola); }
-.presentazione-testo p { margin: 0; font-family: var(--geo); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; max-width: 68ch; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.presentazione-testo p { margin: 0; font-family: var(--geo); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; max-width: 68ch; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
 .presentazione-lato { display: flex; flex-direction: column; gap: 32px; }
 .prossimo { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; background: var(--viola); color: var(--carta); }
 .prossimo .serif { font-weight: 900; font-size: 32px; line-height: 1.15; }
@@ -183,7 +183,7 @@ html { scroll-padding-top: 88px; }
 
 /* Testi lunghi (declaratoria) */
 .testo-lungo { max-width: 68ch; margin-bottom: 48px; }
-.testo-lungo p { margin: 0 0 1.2em; font-family: var(--geo); font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.testo-lungo p { margin: 0 0 1.2em; font-family: var(--geo); font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
 .testo-lungo p:first-child { font-size: clamp(21px, 1.9vw, 25px); line-height: 1.5; }
 
 /* Comitati (solo nomi) */
@@ -428,7 +428,7 @@ html { scroll-padding-top: 88px; }
   font-family: var(--grot); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--viola);
   text-decoration: underline; text-decoration-color: var(--malva); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .leggi-tutto:hover, .leggi-tutto:focus-visible { text-decoration-color: var(--lime); }
-.bio-organizzatore { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }   /* biografie giustificate, con sillabazione */
+.bio-organizzatore { text-align: left; hyphens: manual; -webkit-hyphens: manual; }   /* a bandiera, senza sillabazione (21/12/2026) */
 
 /* Relatori (21/12/2026): ogni nome su UNA riga (anche "Jesús Donaire García de Mora") e tutte le caselle alte uguali.
    Computer: 3 colonne invece di 4 (con 4 il nome più lungo non ci stava nemmeno a 21 px), nomi a 24 px come prima.
