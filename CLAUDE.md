@@ -23,6 +23,7 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   (Boeri, Bordoni, Bressan, Bricolo, Leto, Ruffini). Esclusi saluti istituzionali e chi solo "introduce" (Daprà).
   Affiliazioni MOSTRATE di nuovo dal 15/12/2026 pomeriggio (`mostra_affiliazioni: true`; in inglese i tre temi tradotti in sito.en.json → relatori). Prima erano nascoste: `mostra_affiliazioni: false` (restano salvate nel campo `affiliazione` per i relatori delle sessioni;
   per Dall’Asta, Introini, Martin c'è il tema dell'intervento; Felipe Assadi Arquitectos verificato).
+  Impaginazione (21/12/2026): ogni nome su UNA riga (anche Jesús Donaire García de Mora) e caselle tutte alte uguali (riga dell'affiliazione sempre presente, anche vuota); su computer 3 colonne (con 4 il nome lungo non ci stava), nomi 24 px; su telefono 22,7 px (1 pt in meno); il carattere cala ancora solo se la casella è troppo stretta (unità cqi).
   Animazione: su computer il nome si ingrandisce al passaggio del mouse; su telefono (≤700 px) effetto "ruota" tipo sveglia iPhone
   (nome al centro dello schermo più grande, gli altri ruotati e sfumati); disattivati con riduci movimento.
   Sul telefono una fascia malva (`.fascia-ruota`, position: sticky al centro dello schermo, alta come una riga = 72 px, per far stare nome + affiliazione) resta ferma

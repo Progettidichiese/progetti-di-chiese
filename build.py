@@ -239,7 +239,7 @@ def elenco_relatori(relatori, con_affiliazione=True):
         return f'<p class="in-arrivo">{t("L’elenco dei relatori sarà pubblicato prossimamente.")}</p>'
     voci = "".join(
         f'<li><span class="nome">{e(r.get("nome"))}</span>'
-        + (f'<span class="affiliazione">{e(r["affiliazione"])}</span>' if con_affiliazione and r.get("affiliazione") else "")
+        + ((f'<span class="affiliazione">{e(r.get("affiliazione") or "")}&nbsp;</span>') if con_affiliazione else "")
         + "</li>" for r in relatori)
     # su telefono una fascia malva resta ferma al centro dello schermo e i nomi le scorrono sopra (vedi style.css)
     return f'<div class="ruota-contenitore"><div class="fascia-ruota" aria-hidden="true"></div><ul class="nomi con-affiliazione">{voci}</ul></div>'
