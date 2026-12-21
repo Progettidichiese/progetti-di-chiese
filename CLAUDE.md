@@ -61,9 +61,13 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   DOPO OGNI PUSH controllare l'esito con `gh run list --limit 1` / `gh run watch <id>` prima di dire che il sito è aggiornato.
 - Copia da aprire sul computer (con font Adobe): `LOCALE=1 python3 build.py`, poi zip di `_site/`.
 
-## Fase di costruzione
-- `data/sito.json` → `"in_costruzione": true` aggiunge noindex e un robots.txt che blocca i motori di ricerca.
-  Al lancio: mettere `false` e collegare il dominio (CNAME). Il dominio NON va collegato prima del lancio.
+## Lancio (21/12/2026)
+- SITO LANCIATO su https://progettidichiese.it (dominio comprato su Aruba, intestato a Francesca Daprà, rinnovo automatico, scadenza 21/12/2027).
+  `in_costruzione: false` (indicizzabile da Google), `url_sito: https://progettidichiese.it`, file `src/pubblici/CNAME`.
+  DNS su Aruba: 4 record A @ → 185.199.108.153 / .109 / .110 / .111.153, CNAME www → progettidichiese.github.io (record mx, TXT, ftp, localhost, _domainconnect lasciati).
+  GitHub Impostazioni → Pagine → Dominio personalizzato = progettidichiese.it (verifica DNS riuscita 21/12; "Imponi HTTPS" da spuntare quando il certificato è pronto).
+  Il vecchio indirizzo progettidichiese.github.io/progetti-di-chiese rimanda al dominio.
+  (Prima del lancio `in_costruzione: true` aggiungeva noindex e un robots.txt che bloccava i motori di ricerca.)
 - Anteprima privata per gli organizzatori: artifact claude.ai "Progetti di chiese — anteprima privata del sito",
   generato con `ANTEPRIMA=1 python3 build.py` (link espliciti a index.html) e ripubblicato a ogni modifica.
 
@@ -101,5 +105,4 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   Neue Haas da fonnts.com) non hanno licenza web.
 
 ## Da fare
-- Dominio proprio: file `CNAME` nella radice + DNS presso il registrar + aggiornare `url_sito`.
 - Programma completo (ora solo di massima) (`data/sito.json`). Contatti inseriti il 15/12/2026: progettidichiese@polimi.it, instagram.com/progettidichiese, nella sezione Contatti (busta a linee disegnata da noi + glyph UFFICIALE Instagram dal kit Meta in `src/icone/instagram-glyph-ufficiale.svg`, senza cerchi). Linee guida Meta: il glyph non va ridisegnato né deformato, solo ricolorato in tinta piena. Glyph viola anche nel menu. Testi dei contatti in Sets Grotesk Regular 17–22 px (icone 26 px), senza sottolineatura malva al passaggio del mouse (richiesta 15/12).
