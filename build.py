@@ -234,7 +234,29 @@ def scheda_organizzatore(o, base):
 </li>"""
 
 
+# Cognomi composti: per l'ordine alfabetico conta la prima parola del cognome (le altre persone: ultima parola del nome)
+COGNOMI = {"Jesús Donaire García de Mora": "Donaire García de Mora", "Ignacio Vicens y Hualde": "Vicens y Hualde",
+           "Pedro Matos Gameiro": "Matos Gameiro", "Elisa Valero Ramos": "Valero Ramos"}
+
+
+def chiave_cognome(nome):
+    """Chiave per l'ordine alfabetico per cognome (senza accenti, maiuscole, apostrofi)."""
+    import unicodedata
+    nome = nome or ""
+    cognome = COGNOMI.get(nome) or nome.split()[-1] if nome.split() else ""
+    def pulito(x):
+        x = unicodedata.normalize("NFKD", x)
+        return "".join(c for c in x if c.isalnum() or c == " ").lower()
+    return (pulito(cognome), pulito(nome))
+
+
+def in_ordine(voci):
+    """Elenco di nomi ("Nome" o {nome, ...}) in ordine alfabetico per cognome."""
+    return sorted(voci, key=lambda v: chiave_cognome(v if isinstance(v, str) else v.get("nome")))
+
+
 def elenco_relatori(relatori, con_affiliazione=True):
+    relatori = in_ordine(relatori)
     if not relatori:
         return f'<p class="in-arrivo">{t("L’elenco dei relatori sarà pubblicato prossimamente.")}</p>'
     voci = "".join(
@@ -262,6 +284,7 @@ def elenco_nomi(titolo, nomi, affiliazioni=None):
     quella scritta nella voce, altrimenti quella del relatore con lo stesso nome."""
     if not nomi:
         return ""
+    nomi = in_ordine(nomi)
     if affiliazioni is None:
         voci = "".join(f"<li>{e(n if isinstance(n, str) else n.get('nome'))}</li>" for n in nomi)
         return f"""<div class="comitato">
