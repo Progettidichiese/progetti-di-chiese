@@ -601,7 +601,8 @@ def main():
     shutil.copy(ROOT / "src" / "style.css", OUT / "style.css")
     (OUT / ".nojekyll").write_text("")
     # sito in costruzione: niente motori di ricerca
-    (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if sito.get("in_costruzione") else "User-agent: *\nAllow: /\n")
+    if sito.get("in_costruzione"):
+        (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
     if (ROOT / "CNAME").exists():
         shutil.copy(ROOT / "CNAME", OUT / "CNAME")
     if (ROOT / "src" / "pubblici").exists():
@@ -618,6 +619,14 @@ def main():
             (cartella / "declaratoria" / "index.html").write_text(pagina_declaratoria(dati), "utf-8")
         (cartella / "iscrizione").mkdir()
         (cartella / "iscrizione" / "index.html").write_text(pagina_iscrizione(dati), "utf-8")
+    if not sito.get("in_costruzione"):
+        # sito lanciato: motori di ricerca ammessi + sitemap per Google (tutte le pagine, italiano e inglese)
+        base_url = sito.get("url_sito", "").rstrip("/")
+        pagine = sorted(str(f.parent.relative_to(OUT)).replace("\\", "/") for f in OUT.rglob("index.html"))
+        url = [f"{base_url}/" + ("" if p == "." else p + "/") for p in pagine]
+        (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in url) + "</urlset>\n")
+        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n")
     print(f"Sito generato: {len(sito.get('relatori', []))} relatori in elenco.")
 
 
