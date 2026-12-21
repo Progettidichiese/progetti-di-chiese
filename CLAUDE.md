@@ -52,7 +52,7 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   i pulsanti "Indicazioni stradali" e "Apri in Google Maps" aprono Google Maps in un'altra scheda.
   Luogo verificato: Aula De Donato = Campus Leonardo, Edificio 3, piano terra, Piazza Leonardo da Vinci 32.
   Coordinate esatte dell aula (45.4776016, 9.2275393) e link Google Maps fornito dagli organizzatori in `data/sito.json` → `luogo`.
-- Anteprima dei link condivisi (Open Graph): immagine `src/pubblici/condivisione.jpg` (1200×630, ritaglio della locandina);
+- Anteprima dei link condivisi (Open Graph): immagini `src/pubblici/condivisione-sito.jpg` (italiano) e `condivisione-sito-en.jpg` (inglese), 1200×630, rifatte il 21/12/2026 con la grafica del sito (barra viola, barra lime, titolo Bodoni 72, data a destra, progettidichiese.it); la vecchia condivisione.jpg (ritaglio della locandina, con logo Polimi) è stata tolta. Nome del file NUOVO apposta: WhatsApp/Facebook tengono in memoria l'immagine per indirizzo; se si rifà, cambiare di nuovo nome.
   Gli URL assoluti usano `url_sito` in `data/sito.json`: AGGIORNARLO al lancio con il dominio.
 - Icona: `src/pubblici/favicon.svg` (croce viola/lime) + favicon.ico, favicon-32.png, apple-touch-icon.png.
 - Stile: `src/style.css`. File statici extra (favicon, logo): `src/pubblici/` (copiati nella radice del sito).

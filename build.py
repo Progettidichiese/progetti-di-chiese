@@ -119,7 +119,7 @@ def testa(sito, titolo, base, descrizione="", percorso="", immagine=""):
 <meta property="og:title" content="{e(titolo)}">
 <meta property="og:description" content="{e(descrizione or sito['sottotitolo'])}">
 <meta property="og:url" content="{e(sito.get('url_sito', '').rstrip('/'))}/{LP}{e(percorso)}">
-<meta property="og:image" content="{e(sito.get('url_sito', '').rstrip('/'))}/{e(immagine or 'condivisione.jpg')}">
+<meta property="og:image" content="{e(sito.get('url_sito', '').rstrip('/'))}/{e(immagine or ('condivisione-sito-en.jpg' if LINGUA == 'en' else 'condivisione-sito.jpg'))}">
 {'' if immagine else '<meta property="og:image:width" content="1200">' + chr(10) + '<meta property="og:image:height" content="630">'}
 <meta property="og:image:alt" content="{e(sito['titolo'])} — {e(sito['sottotitolo'])}, {e(sito['date'])}, {e(sito['sede'])}">
 <meta name="twitter:card" content="summary_large_image">
