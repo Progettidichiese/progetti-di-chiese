@@ -160,7 +160,8 @@
       "affiliazione": "Henning Larsen"
     },
     {
-      "nome": "Elisa Boeri"
+      "nome": "Elisa Boeri",
+      "affiliazione": "Politecnico di Milano"
     },
     {
       "nome": "Umberto Bordoni",
@@ -176,13 +177,15 @@
     },
     {
       "nome": "Andrea Dall’Asta",
-      "affiliazione": "Arte sacra e architettura"
+      "affiliazione": "Galleria San Fedele, Milano"
     },
     {
-      "nome": "Jesús Donaire García de Mora"
+      "nome": "Jesús Donaire García de Mora",
+      "affiliazione": "Escuela Técnica Superior de Arquitectura de Madrid"
     },
     {
-      "nome": "Emilio Faroldi"
+      "nome": "Emilio Faroldi",
+      "affiliazione": "Politecnico di Milano"
     },
     {
       "nome": "Davide Fusari",
@@ -190,7 +193,7 @@
     },
     {
       "nome": "Marco Introini",
-      "affiliazione": "Fotografia e architettura sacra"
+      "affiliazione": "Fotografo"
     },
     {
       "nome": "Francesca Leto",

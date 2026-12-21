@@ -442,3 +442,10 @@ html { scroll-padding-top: 88px; }
   /* telefono: al centro della ruota il nome si ingrandisce del 16%, quindi deve starci anche ingrandito */
   .nomi.con-affiliazione .nome { font-size: min(22.7px, 6.6cqi); }
 }
+/* Affiliazioni lunghe (es. "Escuela Técnica Superior de Arquitectura de Madrid", 21/12/2026):
+   su computer restano su una riga e il carattere cala appena se la casella è stretta;
+   su telefono possono andare su due righe (la casella è comunque alta 72 px per tutti, quindi restano uguali). */
+.nomi.con-affiliazione .affiliazione { font-size: min(15px, 3.7cqi); }
+@media (max-width: 700px) {
+  .nomi.con-affiliazione .affiliazione { font-size: 14px; line-height: 1.2; white-space: normal; text-wrap: balance; overflow: visible; }
+}
