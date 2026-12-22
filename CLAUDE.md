@@ -18,9 +18,9 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
 - `build.py` (Python, solo libreria standard) genera il sito statico in `_site/` da `data/sito.json` e `src/`.
 - Relatori: `data/sito.json` → `relatori` [{nome, affiliazione}], resi come elenco come i comitati (niente foto né pagine personali).
   Lista vuota → "L’elenco dei relatori sarà pubblicato prossimamente."
-  Fonte: Word "2027_CONVEGNO_Progetti_di_chiese_programma" (DRAFT 03.12). Macrocategoria unica "Relatori" (28 nomi: dal 21/12/2026 anche Isabella Nova e Andrea Campioli, Politecnico di Milano), in ordine
+  Fonte: Word "2027_CONVEGNO_Progetti_di_chiese_programma" (DRAFT 03.12). Macrocategoria unica "Relatori" (29 nomi: dal 21/12/2026 anche Isabella Nova e Andrea Campioli, Politecnico di Milano; dal 22/12/2026 anche Francesca Daprà, Politecnico di Milano, su richiesta), in ordine
   alfabetico per cognome: relatori delle tre sessioni + moderatori (Longhi, Donaire García de Mora, Fusari, Faroldi) + tavola rotonda
-  (Boeri, Bordoni, Bressan, Bricolo, Leto, Ruffini). Esclusi saluti istituzionali e chi solo "introduce" (Daprà).
+  (Boeri, Bordoni, Bressan, Bricolo, Leto, Ruffini). Esclusi saluti istituzionali (Daprà inizialmente esclusa perché solo "introduce", aggiunta il 22/12/2026).
   Affiliazioni MOSTRATE di nuovo dal 15/12/2026 pomeriggio (`mostra_affiliazioni: true`; in inglese i tre temi tradotti in sito.en.json → relatori). Prima erano nascoste: `mostra_affiliazioni: false` (restano salvate nel campo `affiliazione` per i relatori delle sessioni;
   per Dall’Asta, Introini, Martin c'è il tema dell'intervento; Felipe Assadi Arquitectos verificato).
   Impaginazione (21/12/2026): ogni nome su UNA riga (anche Jesús Donaire García de Mora) e caselle tutte alte uguali (riga dell'affiliazione sempre presente, anche vuota); su computer 3 colonne (con 4 il nome lungo non ci stava), nomi 24 px; su telefono 22,7 px (1 pt in meno); il carattere cala ancora solo se la casella è troppo stretta (unità cqi).

@@ -276,6 +276,10 @@
     {
       "nome": "Andrea Campioli",
       "affiliazione": "Politecnico di Milano"
+    },
+    {
+      "nome": "Francesca Daprà",
+      "affiliazione": "Politecnico di Milano"
     }
   ],
   "mostra_affiliazioni": true,
