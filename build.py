@@ -103,6 +103,14 @@ def selettore_lingua(base, percorso):
     return f'<span class="lingue" role="group" aria-label="{t("Lingua")}">{voci[0]}<span class="lingue-sep" aria-hidden="true">/</span>{voci[1]}</span>'
 
 
+def goatcounter(sito):
+    """Statistiche delle visite con GoatCounter (senza cookie). Attivo solo sul sito pubblicato e se in sito.json c'è il codice."""
+    codice = (sito.get("goatcounter") or "").strip()
+    if not codice or IDX or sito.get("in_costruzione"):
+        return ""
+    return f'<script data-goatcounter="https://{e(codice)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+
+
 def testa(sito, titolo, base, descrizione="", percorso="", immagine=""):
     return f"""<!doctype html>
 <html lang="{LINGUA}">
@@ -131,6 +139,7 @@ def testa(sito, titolo, base, descrizione="", percorso="", immagine=""):
 {"" if SENZA_ADOBE else '<link rel="preconnect" href="https://use.typekit.net" crossorigin>' + chr(10) + '<link rel="stylesheet" href="https://use.typekit.net/' + ADOBE_KIT + '.css">'}
 <link rel="stylesheet" href="{base}style.css{"" if IDX else "?v=" + VERSIONE_CSS}">
 {'<style>.apertura h1{line-height:1.2}</style>' if SENZA_ADOBE else ''}
+{goatcounter(sito)}
 <script>if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");</script>
 </head>
 <body>

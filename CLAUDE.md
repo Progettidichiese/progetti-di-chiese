@@ -74,6 +74,7 @@ Chi lavora al sito: comunica in italiano, gli utenti non sono sviluppatori.
   Il vecchio indirizzo progettidichiese.github.io/progetti-di-chiese rimanda al dominio.
   Google: build.py genera `sitemap.xml` (tutte le pagine IT/EN) e lo indica in robots.txt. Per accelerare l'indicizzazione: Google Search Console (proprietà dominio, verifica con record TXT su Aruba) → invia sitemap / richiedi indicizzazione.
   (Prima del lancio `in_costruzione: true` aggiungeva noindex e un robots.txt che bloccava i motori di ricerca.)
+- Statistiche visite: GoatCounter (senza cookie, niente banner). Codice in `data/sito.json` → `goatcounter` (es. "progettidichiese" → pannello progettidichiese.goatcounter.com); vuoto = spento. Funzione `goatcounter()` in build.py, mai nell'anteprima/copia locale. Account da creare dall'utente (mail del convegno).
 - Anteprima privata per gli organizzatori: artifact claude.ai "Progetti di chiese — anteprima privata del sito",
   generato con `ANTEPRIMA=1 python3 build.py` (link espliciti a index.html) e ripubblicato a ogni modifica.
 
